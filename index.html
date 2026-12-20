@@ -91,11 +91,11 @@ header{background:#0b1017;border-bottom:1px solid var(--line);flex:none}
 .scroll thead th{position:sticky;top:0;z-index:2;background:var(--p1)}
 .cap{font-size:12px;color:var(--mute);padding:0 2px 4px}
 @media (min-width:1100px){
-  .app{height:100vh;min-height:0}
-  .wrap{flex:1;min-height:0}
-  .grid{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
-  .wp{min-height:0}
-  .panel .scroll{flex:1}
+  /* 지갑 목록은 표시 개수만큼 자연 높이로 펼치고, 알림/TWAP 패널은 화면 높이에 맞춰 따라옴 */
+  .grid{align-items:start}
+  .wp .scroll{overflow-y:visible}
+  .right{position:sticky;top:12px;height:max(540px,calc(100vh - 164px))}
+  .right .panel .scroll{flex:1}
 }
 @media (max-width:1099px){
   .grid{grid-template-columns:minmax(0,1fr)}
@@ -117,6 +117,7 @@ header{background:#0b1017;border-bottom:1px solid var(--line);flex:none}
 
 /* wallet panel */
 .wtools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:6px}
+.wlim{display:flex;align-items:center;gap:6px}.wlim>span{font-size:12px;color:var(--mute);white-space:nowrap}
 .wsearch{width:200px;min-height:30px;height:30px;padding:0 10px;font-size:13px;border-radius:8px}
 select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:1px solid var(--line2);border-radius:8px;height:28px;padding:0 8px}
 .seg{display:flex;gap:4px;flex-wrap:wrap}
@@ -262,6 +263,11 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
           <button data-f="pos" aria-pressed="false">포지션 있음<span class="n" id="cPos"></span></button>
           <button data-f="hot" aria-pressed="false">24시간 알림<span class="n" id="cHot"></span></button>
         </div>
+        <div class="wlim"><span>표시</span><div class="seg" id="wl" role="group" aria-label="지갑 목록 표시 개수">
+          <button data-l="20" aria-pressed="false">20</button>
+          <button data-l="50" aria-pressed="false">50</button>
+          <button data-l="max" class="on" aria-pressed="true">최대</button>
+        </div></div>
         <span class="sp"></span>
         <select id="ws" aria-label="지갑 정렬">
           <option value="def">추가한 순서</option>
@@ -691,7 +697,7 @@ function subTable(P){
     const ch=(p.px/p.entry-1)*100,tu=tradeUrl(c);
     return `<tr><td class="nw">${tu?`<a href="${esc(tu)}" target="_blank" rel="noopener">${esc(coinName(c))}</a>`:esc(coinName(c))}</td><td><span class="sd ${p.szi>0?'L':'S'}">${sideKo(p.szi)}</span></td><td class="r">${esc(fmt$(p.ntl))}</td><td class="r">${esc(Math.abs(p.szi).toLocaleString('en-US',{maximumFractionDigits:4}))}</td><td class="r">${esc(fmtPx(p.entry))}</td><td class="r">${esc(fmtPx(p.px))}</td><td class="r">${isFinite(ch)?(ch>=0?'+':'')+ch.toFixed(1)+'%':'-'}</td><td class="r">${p.lev?esc(p.lev)+'배':'-'}</td><td class="r ${p.upnl>=0?'L':'S'}">${esc(sgn$(p.upnl))}</td></tr>`}).join('')}</tbody></table>`;
 }
-let UI=Object.assign({wf:'all',ws:'def',q:''},ls.get('ui',{}));UI.q='';
+let UI=Object.assign({wf:'all',ws:'def',q:'',wl:'max'},ls.get('ui',{}));UI.q='';UI.wl=['20','50','max'].includes(String(UI.wl))?String(UI.wl):'max';
 const FLASH={};
 function lastAlerts(){const m={};for(const it of FEED){if(it.q||it.test)continue;if(!(it.ts<=m[it.a]))m[it.a]=it.ts}return m}
 function walletRows(){
@@ -711,10 +717,11 @@ function renderBoard(){
   if(q)L=L.filter(x=>(x.w.n||'').toLowerCase().includes(q)||x.w.a.includes(q)||x.P.some(([c])=>coinName(c).toLowerCase().includes(q)));
   const SORT={def:(a,b)=>a.i-b.i,act:(a,b)=>b.la-a.la||a.i-b.i,ntl:(a,b)=>(b.lg+b.st)-(a.lg+a.st),pnl:(a,b)=>b.upnl-a.upnl};
   L=L.slice().sort(SORT[UI.ws]||SORT.def);
-  $('#wcount').textContent=(L.length===all.length?`${all.length}개`:`${L.length} / ${all.length}개`)+(W.length>10?', 실시간 구독은 앞 10개':'')+', 행을 누르면 전체 포지션';
+  const shown=UI.wl==='max'?L:L.slice(0,+UI.wl);
+  $('#wcount').textContent=(L.length===all.length?`${all.length}개`:`${L.length} / ${all.length}개`)+(shown.length<L.length?`, ${shown.length}개만 표시`:'')+(W.length>10?', 실시간 구독은 앞 10개':'')+', 행을 누르면 전체 포지션';
   if(!all.length){$('#board').innerHTML='<tr><td colspan="4" class="none">감시 중인 지갑 없음. 지갑·설정에서 추가하면 됨.</td></tr>';return}
   if(!L.length){$('#board').innerHTML='<tr><td colspan="4" class="none">조건에 맞는 지갑 없음</td></tr>';return}
-  $('#board').innerHTML=L.map(({w,s,P,lg,st,live,la})=>{
+  $('#board').innerHTML=shown.map(({w,s,P,lg,st,live,la})=>{
     const tot=lg+st,op=OPEN.has(w.a),nm=w.n||short(w.a),hot=now-la<30*6e4;
     const tags=(w.x?'<span class="tag">합산 제외</span>':'')+(w.m?'<span class="tag">알림 꺼짐</span>':'');
     const pos=s.err?`<span class="S">조회 실패: ${esc(s.err)}</span>`
@@ -758,14 +765,16 @@ const copyH=async e=>{
 $('#feed').onclick=copyH;$('#hero').onclick=copyH;
 $('#ff').onclick=e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.dataset.f)return;FF=b.dataset.f;
   document.querySelectorAll('#ff button').forEach(x=>{const on=x.dataset.f===FF;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});renderFeed()};
-const saveUI=()=>ls.set('ui',{wf:UI.wf,ws:UI.ws,rt:UI.rt});
+const saveUI=()=>ls.set('ui',{wf:UI.wf,ws:UI.ws,rt:UI.rt,wl:UI.wl});
 const setSeg=(sel,v)=>document.querySelectorAll(sel+' button').forEach(x=>{const on=x.dataset.f===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
 $('#wq').oninput=e=>{UI.q=e.target.value;renderBoard()};
 $('#wf').onclick=e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.dataset.f)return;UI.wf=b.dataset.f;setSeg('#wf',UI.wf);saveUI();renderBoard()};
 $('#ws').onchange=e=>{UI.ws=e.target.value;saveUI();renderBoard()};
+const setWl=()=>document.querySelectorAll('#wl button').forEach(x=>{const on=x.dataset.l===UI.wl;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+$('#wl').onclick=e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.dataset.l)return;UI.wl=b.dataset.l;setWl();saveUI();renderBoard()};
 const setTab=t=>{UI.rt=t;document.querySelectorAll('#rt .tab').forEach(x=>{const on=x.dataset.t===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});$('#pTw').hidden=t!=='tw';$('#pNet').hidden=t!=='net'};
 $('#rt').onclick=e=>{const b=e.target.closest&&e.target.closest('.tab');if(!b)return;setTab(b.dataset.t);saveUI()};
-if(document.querySelectorAll){setSeg('#wf',UI.wf);$('#ws').value=UI.ws;setTab(UI.rt==='net'?'net':'tw')}
+if(document.querySelectorAll){setSeg('#wf',UI.wf);$('#ws').value=UI.ws;setWl();setTab(UI.rt==='net'?'net':'tw')}
 $('#board').onclick=e=>{
   if(!e.target.closest||e.target.closest('a'))return;
   const tr=e.target.closest('tr.wr');if(!tr)return;

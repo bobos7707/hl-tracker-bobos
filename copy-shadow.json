@@ -1,9 +1,9 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797741877000,
+  "updatedAt": 1797743377000,
   "total": {
-   "equity": 179990.57,
+   "equity": 179990.93,
    "initialEquity": 180000.0,
    "returnPct": -0.005,
    "realizedPnl": -4.22,
@@ -19,8 +19,8 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10001.79,
-    "returnPct": 0.018,
+    "equity": 10002.15,
+    "returnPct": 0.022,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,

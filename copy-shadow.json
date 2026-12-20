@@ -1,14 +1,14 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797777576000,
+  "updatedAt": 1797777877000,
   "total": {
-   "equity": 180503.12,
+   "equity": 181044.21,
    "initialEquity": 180000.0,
-   "returnPct": 0.28,
+   "returnPct": 0.58,
    "realizedPnl": -4.22,
    "fees": 29.2,
-   "funding": -0.49,
+   "funding": -0.71,
    "closedCount": 1,
    "wins": 0,
    "losses": 1,
@@ -19,8 +19,8 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10006.81,
-    "returnPct": 0.068,
+    "equity": 10007.79,
+    "returnPct": 0.078,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -67,8 +67,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 10409.35,
-    "returnPct": 4.093,
+    "equity": 10884.91,
+    "returnPct": 8.849,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -223,8 +223,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10100.53,
-    "returnPct": 1.005,
+    "equity": 10165.08,
+    "returnPct": 1.651,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,

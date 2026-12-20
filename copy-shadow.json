@@ -1,26 +1,26 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797743377000,
+  "updatedAt": 1797745777000,
   "total": {
-   "equity": 179990.93,
+   "equity": 179991.06,
    "initialEquity": 180000.0,
    "returnPct": -0.005,
    "realizedPnl": -4.22,
-   "fees": 7.08,
-   "funding": -0.08,
+   "fees": 7.13,
+   "funding": -0.09,
    "closedCount": 1,
    "wins": 0,
    "losses": 1,
-   "openCount": 1,
+   "openCount": 2,
    "openHip3Count": 1
   },
   "wallets": [
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10002.15,
-    "returnPct": 0.022,
+    "equity": 10002.35,
+    "returnPct": 0.023,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -115,14 +115,14 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 10000.0,
-    "returnPct": 0.0,
+    "equity": 9999.93,
+    "returnPct": -0.001,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.0,
-    "openCount": 0
+    "maxDrawdownPct": 0.001,
+    "openCount": 1
    },
    {
     "name": "3차 ZEC·HYPE 롱",
@@ -242,6 +242,15 @@
     "avgEntry": 154.03526406621023,
     "hip3": true,
     "side": "short"
+   },
+   {
+    "walletName": "ENA고래",
+    "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
+    "coin": "XTEN",
+    "qty": 593.9949173102505,
+    "avgEntry": 0.17955590400000002,
+    "hip3": false,
+    "side": "long"
    }
   ],
   "settings": {

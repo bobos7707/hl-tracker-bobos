@@ -1,26 +1,26 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797805178000,
+  "updatedAt": 1797807878000,
   "total": {
-   "equity": 182508.15,
+   "equity": 182495.8,
    "initialEquity": 180000.0,
-   "returnPct": 1.393,
+   "returnPct": 1.387,
    "realizedPnl": 2566.73,
-   "fees": 50.12,
-   "funding": -10.9,
+   "fees": 57.22,
+   "funding": -10.91,
    "closedCount": 3,
    "wins": 2,
    "losses": 1,
-   "openCount": 2,
-   "openHip3Count": 1
+   "openCount": 3,
+   "openHip3Count": 2
   },
   "wallets": [
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10007.81,
-    "returnPct": 0.078,
+    "equity": 10006.0,
+    "returnPct": 0.06,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -115,13 +115,13 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 9994.17,
-    "returnPct": -0.058,
+    "equity": 9993.87,
+    "returnPct": -0.061,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.072,
+    "maxDrawdownPct": 0.075,
     "openCount": 1
    },
    {
@@ -223,14 +223,14 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10480.18,
-    "returnPct": 4.802,
+    "equity": 10469.92,
+    "returnPct": 4.699,
     "realizedPnl": 489.56,
     "closedCount": 1,
     "wins": 1,
     "losses": 0,
     "maxDrawdownPct": 0.987,
-    "openCount": 0
+    "openCount": 1
    }
   ],
   "positions": [
@@ -250,6 +250,15 @@
     "qty": 593.9949173102505,
     "avgEntry": 0.17955590400000002,
     "hip3": false,
+    "side": "long"
+   },
+   {
+    "walletName": "3차 메이저·HIP-3",
+    "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
+    "coin": "xyz:XYZ100",
+    "qty": 0.5657805212710544,
+    "avgEntry": 27882.0753,
+    "hip3": true,
     "side": "long"
    }
   ],

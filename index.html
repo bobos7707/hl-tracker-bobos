@@ -314,15 +314,53 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
     </div>
   </div>
 
-  <section class="panel" aria-label="카피 섀도우" style="background:var(--p1);border-radius:12px;padding:12px;margin-top:12px">
-    <div class="ph"><h2>카피 섀도우 <span style="font-size:12px;color:var(--mute)">페이퍼 · 실매매 아님</span></h2><span class="sp"></span><span id="csUpd" style="font-size:12px;color:var(--mute)">불러오는 중…</span></div>
-    <div id="csTotal" style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:8px 0"></div>
-    <div style="height:8px;background:var(--p2);border-radius:4px;overflow:hidden"><div id="csBar" style="height:100%;width:0;background:var(--ink)"></div></div>
-    <div id="csProg" style="font-size:12px;color:var(--mute);margin:4px 0 10px"></div>
-    <h3 style="font-size:13px;margin:10px 0 6px">보유 포지션</h3>
-    <div id="csPos" style="font-size:13px"></div>
-    <h3 style="font-size:13px;margin:12px 0 6px">지갑별</h3>
-    <div style="overflow-x:hidden"><table class="t"><thead><tr><th>지갑</th><th class="r">자산</th><th class="r">수익률</th><th class="r">실현손익</th><th class="r">청산</th><th class="r">승/패</th><th class="r">보유</th></tr></thead><tbody id="csWallets"></tbody></table></div>
+  <section class="panel cs" aria-label="카피 섀도우">
+    <style>
+    .cs{background:linear-gradient(160deg,#182233,#121a28);border:1px solid var(--line2);border-radius:16px;padding:20px;margin-top:12px}
+    .cs .ph h2{font-size:24px;font-weight:700}
+    .cs .paper{display:inline-block;vertical-align:3px;margin-left:8px;padding:3px 12px;border-radius:999px;background:var(--twap);color:#1c1405;font-size:14px;font-weight:700}
+    .cs #csUpd{font-size:14px;color:var(--mute)}
+    .cs .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+    .cs .kpi{background:var(--p2);border:1px solid var(--line2);border-radius:14px;padding:14px 16px}
+    .cs .kpi .lab{font-size:13px;color:var(--mute);margin-bottom:4px}
+    .cs .kpi .val{font-size:28px;font-weight:700;line-height:1.15;white-space:nowrap}
+    .cs .kpi.hero .val{font-size:34px}
+    .cs .kpi .sub{font-size:13px;color:var(--mute);margin-top:2px}
+    .cs .pos{color:var(--long)}.cs .neg{color:var(--short)}
+    .cs .progwrap{margin:18px 0 6px}
+    .cs .proglab{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:16px;margin-bottom:8px}
+    .cs .proglab b{font-size:22px}
+    .cs .bar{height:18px;background:var(--bg);border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+    .cs .bar>div{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sky),var(--long));transition:width .6s}
+    .cs h3{font-size:18px;margin:20px 0 10px}
+    .cs .posgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+    .cs .poscard{background:var(--p2);border:1px solid var(--line2);border-radius:14px;padding:14px 16px}
+    .cs .poscard .who{font-size:14px;color:var(--mute)}
+    .cs .poscard .coin{font-size:24px;font-weight:700;margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .cs .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700}
+    .cs .badge.long{background:rgba(61,220,151,.18);color:var(--long);border:1px solid var(--long)}
+    .cs .badge.short{background:rgba(255,107,127,.16);color:var(--short);border:1px solid var(--short)}
+    .cs .badge.hip3{background:rgba(246,184,74,.16);color:var(--twap);border:1px solid var(--twap)}
+    .cs .poscard .nums{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}
+    .cs .poscard .nums span{color:var(--mute);font-size:13px;display:block}
+    .cs .none2{font-size:16px;color:var(--mute);padding:10px 2px}
+    .cs table{width:100%;border-collapse:collapse;font-size:15px}
+    .cs th,.cs td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+    .cs th{color:var(--mute);font-size:13px;font-weight:600}
+    .cs td.r,.cs th.r{text-align:right}
+    .cs .tscroll{overflow-x:auto}
+    @media (max-width:700px){.cs{padding:16px 14px}.cs .ph h2{font-size:21px}.cs .kpi .val{font-size:24px}.cs .kpi.hero .val{font-size:28px}.cs .kpis{grid-template-columns:repeat(2,1fr)}.cs .posgrid{grid-template-columns:1fr}}
+    </style>
+    <div class="ph"><h2>카피 섀도우<span class="paper">페이퍼 · 실매매 아님</span></h2><span class="sp"></span><span id="csUpd">불러오는 중…</span></div>
+    <div id="csTotal" class="kpis"></div>
+    <div class="progwrap">
+      <div class="proglab"><span>판정 진행도</span><b id="csProg">청산 0 / 50건</b><span id="csWL" style="color:var(--mute)"></span></div>
+      <div class="bar"><div id="csBar"></div></div>
+    </div>
+    <h3>보유 포지션</h3>
+    <div id="csPos" class="posgrid"></div>
+    <h3>지갑별</h3>
+    <div class="tscroll"><table><thead><tr><th>지갑</th><th class="r">자산</th><th class="r">수익률</th><th class="r">실현손익</th><th class="r">청산</th><th class="r">승/패</th><th class="r">보유</th></tr></thead><tbody id="csWallets"></tbody></table></div>
   </section>
 </main>
 </div>
@@ -825,24 +863,36 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
 
 <script>
 (async()=>{
- const fmt$=v=>'$'+Number(v||0).toLocaleString('en-US',{maximumFractionDigits:2});
+ const fmt$=v=>(v<0?'-$':'$')+Math.abs(Number(v||0)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
  const pct=v=>(v>0?'+':'')+Number(v||0).toFixed(2)+'%';
+ const cls=v=>v>0?'pos':v<0?'neg':'';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const kpi=(lab,val,c='',sub='',hero=false)=>'<div class="kpi'+(hero?' hero':'')+'"><div class="lab">'+lab+'</div><div class="val '+c+'">'+val+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>';
  try{
   const r=await fetch('copy-shadow.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error(r.status);
   const d=await r.json(), s=d.snapshot||d, t=s.total||{};
   document.querySelector('#csUpd').textContent='갱신 '+new Date(s.updatedAt).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
   document.querySelector('#csTotal').innerHTML=
-   '<span>전체 자산 <b>'+fmt$(t.equity)+'</b></span><span>수익률 <b>'+pct(t.returnPct)+'</b></span>'+
-   '<span>실현손익 <b>'+fmt$(t.realizedPnl)+'</b></span><span>보유 <b>'+(t.openCount||0)+'건</b> (HIP-3 '+(t.openHip3Count||0)+')</span>'+
-   '<span>수수료 '+fmt$(t.fees)+'</span><span>펀딩 '+fmt$(t.funding)+'</span>';
+   kpi('전체 자산',fmt$(t.equity),'','시작 '+fmt$(t.initialEquity),true)+
+   kpi('수익률',pct(t.returnPct),cls(t.returnPct),'',true)+
+   kpi('실현손익',fmt$(t.realizedPnl),cls(t.realizedPnl))+
+   kpi('보유',(t.openCount||0)+'건','','HIP-3 '+(t.openHip3Count||0)+'건')+
+   kpi('수수료',fmt$(t.fees))+
+   kpi('펀딩',fmt$(t.funding),cls(t.funding));
   const need=(s.settings&&s.settings.judgment_min_closed)||50;
   document.querySelector('#csBar').style.width=Math.min(100,(t.closedCount||0)/need*100)+'%';
-  document.querySelector('#csProg').textContent='판정 진행도: 청산 '+(t.closedCount||0)+' / '+need+'건 (승 '+(t.wins||0)+' · 패 '+(t.losses||0)+')';
+  document.querySelector('#csProg').textContent='청산 '+(t.closedCount||0)+' / '+need+'건';
+  document.querySelector('#csWL').textContent='승 '+(t.wins||0)+' · 패 '+(t.losses||0);
   const pos=s.positions||[];
-  document.querySelector('#csPos').innerHTML=pos.length?pos.map(x=>'<div>'+esc(x.walletName)+' · <b>'+esc(x.coin)+'</b> '+(x.side==='short'?'숏':'롱')+' · 수량 '+Number(x.qty).toLocaleString('en-US',{maximumFractionDigits:4})+' · 평균진입 '+Number(x.avgEntry).toLocaleString('en-US',{maximumFractionDigits:4})+(x.hip3?' · HIP-3':'')+'</div>').join(''):'보유 없음';
-  document.querySelector('#csWallets').innerHTML=(s.wallets||[]).map(w=>'<tr><td>'+esc(w.name)+'</td><td class="r">'+fmt$(w.equity)+'</td><td class="r">'+pct(w.returnPct)+'</td><td class="r">'+fmt$(w.realizedPnl)+'</td><td class="r">'+(w.closedCount||0)+'</td><td class="r">'+(w.wins||0)+'/'+(w.losses||0)+'</td><td class="r">'+(w.openCount||0)+'</td></tr>').join('');
+  document.querySelector('#csPos').innerHTML=pos.length?pos.map(x=>{
+   const short=x.side==='short';
+   return '<div class="poscard"><div class="who">'+esc(x.walletName)+'</div>'+
+    '<div class="coin">'+esc(x.coin)+'<span class="badge '+(short?'short':'long')+'">'+(short?'숏':'롱')+'</span>'+(x.hip3?'<span class="badge hip3">HIP-3</span>':'')+'</div>'+
+    '<div class="nums"><div><span>수량</span>'+Number(x.qty).toLocaleString('en-US',{maximumFractionDigits:4})+'</div>'+
+    '<div><span>평균진입가</span>'+Number(x.avgEntry).toLocaleString('en-US',{maximumFractionDigits:4})+'</div></div></div>';
+  }).join(''):'<div class="none2">보유 없음</div>';
+  document.querySelector('#csWallets').innerHTML=(s.wallets||[]).map(w=>'<tr><td>'+esc(w.name)+'</td><td class="r">'+fmt$(w.equity)+'</td><td class="r '+cls(w.returnPct)+'">'+pct(w.returnPct)+'</td><td class="r '+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</td><td class="r">'+(w.closedCount||0)+'</td><td class="r">'+(w.wins||0)+'/'+(w.losses||0)+'</td><td class="r">'+(w.openCount||0)+'</td></tr>').join('');
  }catch(e){document.querySelector('#csUpd').textContent='섀도우 데이터 불러오기 실패';}
 })();
 </script>

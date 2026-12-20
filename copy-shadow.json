@@ -1,14 +1,14 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797776377000,
+  "updatedAt": 1797776676000,
   "total": {
-   "equity": 180044.72,
+   "equity": 180149.38,
    "initialEquity": 180000.0,
-   "returnPct": 0.025,
+   "returnPct": 0.083,
    "realizedPnl": -4.22,
-   "fees": 15.56,
-   "funding": -0.18,
+   "fees": 20.17,
+   "funding": -0.2,
    "closedCount": 1,
    "wins": 0,
    "losses": 1,
@@ -19,8 +19,8 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10005.68,
-    "returnPct": 0.057,
+    "equity": 10006.45,
+    "returnPct": 0.064,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -67,8 +67,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 10027.15,
-    "returnPct": 0.271,
+    "equity": 10096.23,
+    "returnPct": 0.962,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -115,7 +115,7 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 9997.66,
+    "equity": 9997.71,
     "returnPct": -0.023,
     "realizedPnl": 0.0,
     "closedCount": 0,
@@ -223,8 +223,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10025.46,
-    "returnPct": 0.255,
+    "equity": 10060.21,
+    "returnPct": 0.602,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -247,8 +247,8 @@
     "walletName": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
     "coin": "ONDO",
-    "qty": -59640.9586196754,
-    "avgEntry": 0.21522196462559093,
+    "qty": -107579.74370268788,
+    "avgEntry": 0.2143910572922417,
     "hip3": false,
     "side": "short"
    },

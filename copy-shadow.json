@@ -1,14 +1,14 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797787177000,
+  "updatedAt": 1797787476000,
   "total": {
-   "equity": 182452.98,
+   "equity": 182434.13,
    "initialEquity": 180000.0,
-   "returnPct": 1.363,
+   "returnPct": 1.352,
    "realizedPnl": 2077.17,
    "fees": 47.69,
-   "funding": -9.98,
+   "funding": -10.07,
    "closedCount": 2,
    "wins": 1,
    "losses": 1,
@@ -19,7 +19,7 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10007.47,
+    "equity": 10007.45,
     "returnPct": 0.075,
     "realizedPnl": 0.0,
     "closedCount": 0,
@@ -223,8 +223,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10423.63,
-    "returnPct": 4.236,
+    "equity": 10404.8,
+    "returnPct": 4.048,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,

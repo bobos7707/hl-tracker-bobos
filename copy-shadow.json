@@ -1,13 +1,13 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797730452000,
+  "updatedAt": 1797730752000,
   "total": {
-   "equity": 179999.96,
+   "equity": 179999.89,
    "initialEquity": 180000.0,
    "returnPct": -0.0,
    "realizedPnl": 0.0,
-   "fees": 0.04,
+   "fees": 0.06,
    "funding": 0.0,
    "closedCount": 0,
    "wins": 0,
@@ -19,13 +19,13 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 9999.96,
-    "returnPct": -0.0,
+    "equity": 9999.89,
+    "returnPct": -0.001,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.0,
+    "maxDrawdownPct": 0.001,
     "openCount": 1
    },
    {
@@ -238,8 +238,8 @@
     "walletName": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
     "coin": "xyz:ANT",
-    "qty": -0.5397716128035438,
-    "avgEntry": 154.06273707768446,
+    "qty": -0.8574176548912742,
+    "avgEntry": 154.0780877724698,
     "hip3": true,
     "side": "short"
    }

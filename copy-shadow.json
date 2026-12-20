@@ -1,0 +1,255 @@
+{
+ "snapshot": {
+  "startedAt": 1797729936000,
+  "updatedAt": 1797730452000,
+  "total": {
+   "equity": 179999.96,
+   "initialEquity": 180000.0,
+   "returnPct": -0.0,
+   "realizedPnl": 0.0,
+   "fees": 0.04,
+   "funding": 0.0,
+   "closedCount": 0,
+   "wins": 0,
+   "losses": 0,
+   "openCount": 1,
+   "openHip3Count": 1
+  },
+  "wallets": [
+   {
+    "name": "메이저와 주식 HIP-3",
+    "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
+    "equity": 9999.96,
+    "returnPct": -0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 1
+   },
+   {
+    "name": "바스켓 + ETH 페어",
+    "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "VVV 신호",
+    "address": "0x874226b22939904f436ff0434e1fd0ab257c8427",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "1티어 B, 알트 바스켓",
+    "address": "0x558072bed86151b5f992144785e4c4f8059f9c55",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "1티어 A, 알트 바스켓",
+    "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "알트 스윙 2~4주",
+    "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "ZEC 신호",
+    "address": "0xb75a08e82a1bf0fcceb89bbdaf9aae00be8ca29a",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "3차 주식·알트 숏",
+    "address": "0x3e6805e8694bb2b717a828c1bfa32df5d6580cc9",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "ENA고래",
+    "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "3차 ZEC·HYPE 롱",
+    "address": "0xffe4e3986d18333402564ea64f3a83fcc1907b52",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "3차 알트 롱",
+    "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "3차 알트 펌핑 선행",
+    "address": "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "3차 HYPE 숏 스윙",
+    "address": "0x1e5cf44f64a66dae56104ed91bf15f6147200ac1",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "3차 숏 스윙",
+    "address": "0x5db22b067c3ec6a8435ec37555abeab44cd58a21",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "3차 BTC·나스닥 매크로",
+    "address": "0xf220c9b7b4c0e5e785ebe4b40b17576ce24473e0",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "3차 HIP-3·알트 숏",
+    "address": "0x888e000c78b8f1aada5b3c99f880794907b76d77",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "3차 BTC 숏 스윙",
+    "address": "0x300bd559cd7c8653ebd7fb3aa82e309a227b060f",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   },
+   {
+    "name": "3차 메이저·HIP-3",
+    "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
+    "equity": 10000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "maxDrawdownPct": 0.0,
+    "openCount": 0
+   }
+  ],
+  "positions": [
+   {
+    "walletName": "메이저와 주식 HIP-3",
+    "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
+    "coin": "xyz:ANT",
+    "qty": -0.5397716128035438,
+    "avgEntry": 154.06273707768446,
+    "hip3": true,
+    "side": "short"
+   }
+  ],
+  "settings": {
+   "capital_per_wallet": 10000.0,
+   "fee_rate": 0.00045,
+   "slippage_rate": 0.0002,
+   "judgment_min_closed": 50,
+   "started_note": "baseline positions excluded; discovery-time mid execution"
+  }
+ }
+}

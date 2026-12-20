@@ -1,13 +1,13 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797739180000,
+  "updatedAt": 1797739481000,
   "total": {
-   "equity": 180044.82,
+   "equity": 180046.16,
    "initialEquity": 180000.0,
-   "returnPct": 0.025,
+   "returnPct": 0.026,
    "realizedPnl": 0.0,
-   "fees": 2.84,
+   "fees": 3.62,
    "funding": -0.01,
    "closedCount": 0,
    "wins": 0,
@@ -19,8 +19,8 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10001.78,
-    "returnPct": 0.018,
+    "equity": 10001.86,
+    "returnPct": 0.019,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -79,8 +79,8 @@
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 10043.05,
-    "returnPct": 0.43,
+    "equity": 10044.3,
+    "returnPct": 0.443,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -247,8 +247,8 @@
     "walletName": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
     "coin": "HYPE",
-    "qty": 91.13935701773606,
-    "avgEntry": 65.5916157,
+    "qty": 117.17917330851779,
+    "avgEntry": 65.71186196666667,
     "hip3": false,
     "side": "long"
    }

@@ -307,6 +307,17 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
       </section>
     </div>
   </div>
+
+  <section class="panel" aria-label="카피 섀도우" style="background:var(--p1);border-radius:12px;padding:12px;margin-top:12px">
+    <div class="ph"><h2>카피 섀도우 <span style="font-size:12px;color:var(--mute)">페이퍼 · 실매매 아님</span></h2><span class="sp"></span><span id="csUpd" style="font-size:12px;color:var(--mute)">불러오는 중…</span></div>
+    <div id="csTotal" style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:8px 0"></div>
+    <div style="height:8px;background:var(--p2);border-radius:4px;overflow:hidden"><div id="csBar" style="height:100%;width:0;background:var(--ink)"></div></div>
+    <div id="csProg" style="font-size:12px;color:var(--mute);margin:4px 0 10px"></div>
+    <h3 style="font-size:13px;margin:10px 0 6px">보유 포지션</h3>
+    <div id="csPos" style="font-size:13px"></div>
+    <h3 style="font-size:13px;margin:12px 0 6px">지갑별</h3>
+    <div style="overflow-x:auto"><table class="t"><thead><tr><th>지갑</th><th class="r">자산</th><th class="r">수익률</th><th class="r">실현손익</th><th class="r">청산</th><th class="r">승/패</th><th class="r">보유</th></tr></thead><tbody id="csWallets"></tbody></table></div>
+  </section>
 </main>
 </div>
 
@@ -801,6 +812,30 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
   await sleep(3000);twapLoop();
 })();
 }
+</script>
+
+<script>
+(async()=>{
+ const fmt$=v=>'$'+Number(v||0).toLocaleString('en-US',{maximumFractionDigits:2});
+ const pct=v=>(v>0?'+':'')+Number(v||0).toFixed(2)+'%';
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try{
+  const r=await fetch('copy-shadow.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json(), s=d.snapshot||d, t=s.total||{};
+  document.querySelector('#csUpd').textContent='갱신 '+new Date(s.updatedAt).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  document.querySelector('#csTotal').innerHTML=
+   '<span>전체 자산 <b>'+fmt$(t.equity)+'</b></span><span>수익률 <b>'+pct(t.returnPct)+'</b></span>'+
+   '<span>실현손익 <b>'+fmt$(t.realizedPnl)+'</b></span><span>보유 <b>'+(t.openCount||0)+'건</b> (HIP-3 '+(t.openHip3Count||0)+')</span>'+
+   '<span>수수료 '+fmt$(t.fees)+'</span><span>펀딩 '+fmt$(t.funding)+'</span>';
+  const need=(s.settings&&s.settings.judgment_min_closed)||50;
+  document.querySelector('#csBar').style.width=Math.min(100,(t.closedCount||0)/need*100)+'%';
+  document.querySelector('#csProg').textContent='판정 진행도: 청산 '+(t.closedCount||0)+' / '+need+'건 (승 '+(t.wins||0)+' · 패 '+(t.losses||0)+')';
+  const pos=s.positions||[];
+  document.querySelector('#csPos').innerHTML=pos.length?pos.map(x=>'<div>'+esc(x.walletName)+' · <b>'+esc(x.coin)+'</b> '+(x.side==='short'?'숏':'롱')+' · 수량 '+Number(x.qty).toLocaleString('en-US',{maximumFractionDigits:4})+' · 평균진입 '+Number(x.avgEntry).toLocaleString('en-US',{maximumFractionDigits:4})+(x.hip3?' · HIP-3':'')+'</div>').join(''):'보유 없음';
+  document.querySelector('#csWallets').innerHTML=(s.wallets||[]).map(w=>'<tr><td>'+esc(w.name)+'</td><td class="r">'+fmt$(w.equity)+'</td><td class="r">'+pct(w.returnPct)+'</td><td class="r">'+fmt$(w.realizedPnl)+'</td><td class="r">'+(w.closedCount||0)+'</td><td class="r">'+(w.wins||0)+'/'+(w.losses||0)+'</td><td class="r">'+(w.openCount||0)+'</td></tr>').join('');
+ }catch(e){document.querySelector('#csUpd').textContent='섀도우 데이터 불러오기 실패';}
+})();
 </script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797737678000,
+  "updatedAt": 1797737976000,
   "total": {
-   "equity": 180010.35,
+   "equity": 180004.22,
    "initialEquity": 180000.0,
-   "returnPct": 0.006,
+   "returnPct": 0.002,
    "realizedPnl": 0.0,
    "fees": 2.84,
    "funding": -0.01,
@@ -19,7 +19,7 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10001.84,
+    "equity": 10001.82,
     "returnPct": 0.018,
     "realizedPnl": 0.0,
     "closedCount": 0,
@@ -79,13 +79,13 @@
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 10008.51,
-    "returnPct": 0.085,
+    "equity": 10002.4,
+    "returnPct": 0.024,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.039,
+    "maxDrawdownPct": 0.061,
     "openCount": 1
    },
    {

@@ -1,31 +1,31 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797732250000,
+  "updatedAt": 1797737021000,
   "total": {
-   "equity": 180000.05,
+   "equity": 179999.22,
    "initialEquity": 180000.0,
-   "returnPct": 0.0,
+   "returnPct": -0.0,
    "realizedPnl": 0.0,
-   "fees": 0.15,
+   "fees": 2.84,
    "funding": -0.0,
    "closedCount": 0,
    "wins": 0,
    "losses": 0,
-   "openCount": 1,
+   "openCount": 2,
    "openHip3Count": 1
   },
   "wallets": [
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10000.05,
-    "returnPct": 0.0,
+    "equity": 10001.91,
+    "returnPct": 0.019,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.002,
+    "maxDrawdownPct": 0.015,
     "openCount": 1
    },
    {
@@ -79,14 +79,14 @@
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 10000.0,
-    "returnPct": 0.0,
+    "equity": 9997.31,
+    "returnPct": -0.027,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.0,
-    "openCount": 0
+    "maxDrawdownPct": 0.039,
+    "openCount": 1
    },
    {
     "name": "ZEC 신호",
@@ -242,6 +242,15 @@
     "avgEntry": 154.03526406621023,
     "hip3": true,
     "side": "short"
+   },
+   {
+    "walletName": "알트 스윙 2~4주",
+    "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
+    "coin": "HYPE",
+    "qty": 91.13935701773606,
+    "avgEntry": 65.5916157,
+    "hip3": false,
+    "side": "long"
    }
   ],
   "settings": {

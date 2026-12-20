@@ -1,11 +1,11 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797749378000,
+  "updatedAt": 1797752977000,
   "total": {
-   "equity": 179991.2,
+   "equity": 179993.24,
    "initialEquity": 180000.0,
-   "returnPct": -0.005,
+   "returnPct": -0.004,
    "realizedPnl": -4.22,
    "fees": 7.13,
    "funding": -0.1,
@@ -19,8 +19,8 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10002.31,
-    "returnPct": 0.023,
+    "equity": 10003.13,
+    "returnPct": 0.031,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -115,8 +115,8 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 10000.11,
-    "returnPct": 0.001,
+    "equity": 10001.32,
+    "returnPct": 0.013,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,

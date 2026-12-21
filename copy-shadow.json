@@ -1,13 +1,13 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797854681000,
+  "updatedAt": 1797855008000,
   "total": {
-   "equity": 182711.84,
+   "equity": 182702.5,
    "initialEquity": 180000.0,
-   "returnPct": 1.507,
+   "returnPct": 1.501,
    "realizedPnl": 2566.92,
-   "fees": 67.52,
+   "fees": 67.54,
    "funding": -6.93,
    "closedCount": 3,
    "wins": 2,
@@ -19,8 +19,8 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10013.94,
-    "returnPct": 0.139,
+    "equity": 10031.69,
+    "returnPct": 0.317,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -31,8 +31,8 @@
    {
     "name": "바스켓 + ETH 페어",
     "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
-    "equity": 9998.46,
-    "returnPct": -0.015,
+    "equity": 9998.29,
+    "returnPct": -0.017,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -67,8 +67,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 12182.4,
-    "returnPct": 21.824,
+    "equity": 12170.18,
+    "returnPct": 21.702,
     "realizedPnl": 2081.39,
     "closedCount": 1,
     "wins": 1,
@@ -115,7 +115,7 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 9991.27,
+    "equity": 9991.26,
     "returnPct": -0.087,
     "realizedPnl": 0.0,
     "closedCount": 0,
@@ -139,7 +139,7 @@
    {
     "name": "3차 알트 롱",
     "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
-    "equity": 9998.11,
+    "equity": 9998.13,
     "returnPct": -0.019,
     "realizedPnl": 0.2,
     "closedCount": 0,
@@ -223,8 +223,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10538.88,
-    "returnPct": 5.389,
+    "equity": 10524.17,
+    "returnPct": 5.242,
     "realizedPnl": 489.56,
     "closedCount": 1,
     "wins": 1,
@@ -238,8 +238,8 @@
     "walletName": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
     "coin": "xyz:ANT",
-    "qty": -57.33413920221421,
-    "avgEntry": 151.6702841991924,
+    "qty": -57.52938952166263,
+    "avgEntry": 151.66802557329157,
     "hip3": true,
     "side": "short"
    },

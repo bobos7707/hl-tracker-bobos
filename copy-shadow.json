@@ -1,26 +1,26 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797843934000,
+  "updatedAt": 1797844184000,
   "total": {
-   "equity": 182545.1,
+   "equity": 182590.28,
    "initialEquity": 180000.0,
-   "returnPct": 1.414,
+   "returnPct": 1.439,
    "realizedPnl": 2566.73,
-   "fees": 65.01,
+   "fees": 65.16,
    "funding": -6.94,
    "closedCount": 3,
    "wins": 2,
    "losses": 1,
-   "openCount": 4,
+   "openCount": 5,
    "openHip3Count": 3
   },
   "wallets": [
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10025.14,
-    "returnPct": 0.251,
+    "equity": 10035.88,
+    "returnPct": 0.359,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -67,8 +67,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 12007.11,
-    "returnPct": 20.071,
+    "equity": 12039.93,
+    "returnPct": 20.399,
     "realizedPnl": 2081.39,
     "closedCount": 1,
     "wins": 1,
@@ -115,8 +115,8 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 9994.38,
-    "returnPct": -0.056,
+    "equity": 9993.94,
+    "returnPct": -0.061,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -139,14 +139,14 @@
    {
     "name": "3차 알트 롱",
     "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
-    "equity": 10000.0,
-    "returnPct": 0.0,
+    "equity": 9999.8,
+    "returnPct": -0.002,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.0,
-    "openCount": 0
+    "maxDrawdownPct": 0.002,
+    "openCount": 1
    },
    {
     "name": "3차 알트 펌핑 선행",
@@ -223,8 +223,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10529.68,
-    "returnPct": 5.297,
+    "equity": 10531.95,
+    "returnPct": 5.319,
     "realizedPnl": 489.56,
     "closedCount": 1,
     "wins": 1,
@@ -238,8 +238,8 @@
     "walletName": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
     "coin": "xyz:ANT",
-    "qty": -34.73350997829818,
-    "avgEntry": 151.45721699336713,
+    "qty": -34.92892219685063,
+    "avgEntry": 151.45077046260167,
     "hip3": true,
     "side": "short"
    },
@@ -258,6 +258,15 @@
     "coin": "XTEN",
     "qty": 593.9949173102505,
     "avgEntry": 0.17955590400000002,
+    "hip3": false,
+    "side": "long"
+   },
+   {
+    "walletName": "3차 알트 롱",
+    "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
+    "coin": "ENA",
+    "qty": 2471.030004459923,
+    "avgEntry": 0.123999795,
     "hip3": false,
     "side": "long"
    },

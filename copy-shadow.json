@@ -1,26 +1,26 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797862777000,
+  "updatedAt": 1797863095000,
   "total": {
-   "equity": 182654.38,
+   "equity": 182658.63,
    "initialEquity": 180000.0,
-   "returnPct": 1.475,
-   "realizedPnl": 2566.92,
-   "fees": 68.25,
-   "funding": -6.94,
+   "returnPct": 1.477,
+   "realizedPnl": 2572.47,
+   "fees": 69.6,
+   "funding": -6.92,
    "closedCount": 3,
    "wins": 2,
    "losses": 1,
-   "openCount": 6,
-   "openHip3Count": 4
+   "openCount": 7,
+   "openHip3Count": 5
   },
   "wallets": [
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10016.83,
-    "returnPct": 0.168,
+    "equity": 10012.16,
+    "returnPct": 0.122,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -31,8 +31,8 @@
    {
     "name": "바스켓 + ETH 페어",
     "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
-    "equity": 10002.56,
-    "returnPct": 0.026,
+    "equity": 10004.53,
+    "returnPct": 0.045,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -67,8 +67,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 12140.8,
-    "returnPct": 21.408,
+    "equity": 12139.54,
+    "returnPct": 21.395,
     "realizedPnl": 2081.39,
     "closedCount": 1,
     "wins": 1,
@@ -115,8 +115,8 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 9993.78,
-    "returnPct": -0.062,
+    "equity": 9993.89,
+    "returnPct": -0.061,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -139,7 +139,7 @@
    {
     "name": "3차 알트 롱",
     "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
-    "equity": 9998.31,
+    "equity": 9998.28,
     "returnPct": -0.017,
     "realizedPnl": 0.2,
     "closedCount": 0,
@@ -223,14 +223,14 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10513.32,
-    "returnPct": 5.133,
-    "realizedPnl": 489.56,
+    "equity": 10521.44,
+    "returnPct": 5.214,
+    "realizedPnl": 495.11,
     "closedCount": 1,
     "wins": 1,
     "losses": 0,
     "maxDrawdownPct": 1.08,
-    "openCount": 1
+    "openCount": 2
    }
   ],
   "positions": [
@@ -247,8 +247,8 @@
     "walletName": "바스켓 + ETH 페어",
     "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
     "coin": "xyz:TLT",
-    "qty": -39.739704218834,
-    "avgEntry": 80.03249520750416,
+    "qty": -47.8705843554551,
+    "avgEntry": 80.00269143569686,
     "hip3": true,
     "side": "short"
    },
@@ -282,8 +282,17 @@
    {
     "walletName": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
+    "coin": "xyz:SP500",
+    "qty": -0.036209953361347476,
+    "avgEntry": 7342.281250000001,
+    "hip3": true,
+    "side": "short"
+   },
+   {
+    "walletName": "3차 메이저·HIP-3",
+    "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
     "coin": "xyz:XYZ100",
-    "qty": 0.5657805212710544,
+    "qty": 0.4915840637115682,
     "avgEntry": 27882.0753,
     "hip3": true,
     "side": "long"

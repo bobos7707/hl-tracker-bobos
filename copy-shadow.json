@@ -1,31 +1,31 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797817775000,
+  "updatedAt": 1797818075000,
   "total": {
-   "equity": 182423.29,
+   "equity": 182425.23,
    "initialEquity": 180000.0,
-   "returnPct": 1.346,
+   "returnPct": 1.347,
    "realizedPnl": 2566.73,
-   "fees": 57.36,
-   "funding": -10.01,
+   "fees": 57.97,
+   "funding": -9.97,
    "closedCount": 3,
    "wins": 2,
    "losses": 1,
-   "openCount": 3,
-   "openHip3Count": 2
+   "openCount": 4,
+   "openHip3Count": 3
   },
   "wallets": [
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10008.28,
-    "returnPct": 0.083,
+    "equity": 10003.61,
+    "returnPct": 0.036,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.043,
+    "maxDrawdownPct": 0.063,
     "openCount": 1
    },
    {
@@ -67,14 +67,14 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 12037.22,
-    "returnPct": 20.372,
+    "equity": 12036.49,
+    "returnPct": 20.365,
     "realizedPnl": 2081.39,
     "closedCount": 1,
     "wins": 1,
     "losses": 0,
     "maxDrawdownPct": 6.227,
-    "openCount": 0
+    "openCount": 1
    },
    {
     "name": "알트 스윙 2~4주",
@@ -115,13 +115,13 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 9992.33,
+    "equity": 9992.27,
     "returnPct": -0.077,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.09,
+    "maxDrawdownPct": 0.091,
     "openCount": 1
    },
    {
@@ -223,8 +223,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10396.68,
-    "returnPct": 3.967,
+    "equity": 10404.07,
+    "returnPct": 4.041,
     "realizedPnl": 489.56,
     "closedCount": 1,
     "wins": 1,
@@ -238,8 +238,17 @@
     "walletName": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
     "coin": "xyz:ANT",
-    "qty": -4.348448034880122,
-    "avgEntry": 152.7835339452325,
+    "qty": -5.8259392581690035,
+    "avgEntry": 152.530208017146,
+    "hip3": true,
+    "side": "short"
+   },
+   {
+    "walletName": "1티어 A, 알트 바스켓",
+    "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
+    "coin": "xyz:NET",
+    "qty": -2.9246659843704226,
+    "avgEntry": 382.06857099999996,
     "hip3": true,
     "side": "short"
    },

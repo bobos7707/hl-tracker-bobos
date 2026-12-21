@@ -1,13 +1,13 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797852300000,
+  "updatedAt": 1797852607000,
   "total": {
-   "equity": 182626.2,
+   "equity": 182641.03,
    "initialEquity": 180000.0,
-   "returnPct": 1.459,
+   "returnPct": 1.467,
    "realizedPnl": 2566.92,
-   "fees": 66.67,
+   "fees": 66.69,
    "funding": -6.89,
    "closedCount": 3,
    "wins": 2,
@@ -19,8 +19,8 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10033.42,
-    "returnPct": 0.334,
+    "equity": 10039.54,
+    "returnPct": 0.395,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -67,8 +67,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 12087.55,
-    "returnPct": 20.876,
+    "equity": 12094.95,
+    "returnPct": 20.95,
     "realizedPnl": 2081.39,
     "closedCount": 1,
     "wins": 1,
@@ -139,8 +139,8 @@
    {
     "name": "3차 알트 롱",
     "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
-    "equity": 9998.65,
-    "returnPct": -0.014,
+    "equity": 9998.27,
+    "returnPct": -0.017,
     "realizedPnl": 0.2,
     "closedCount": 0,
     "wins": 0,
@@ -223,8 +223,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10526.39,
-    "returnPct": 5.264,
+    "equity": 10528.09,
+    "returnPct": 5.281,
     "realizedPnl": 489.56,
     "closedCount": 1,
     "wins": 1,
@@ -238,8 +238,8 @@
     "walletName": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
     "coin": "xyz:ANT",
-    "qty": -55.78816465792473,
-    "avgEntry": 151.69634119377744,
+    "qty": -55.98147218812493,
+    "avgEntry": 151.69350442618136,
     "hip3": true,
     "side": "short"
    },

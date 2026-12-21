@@ -376,6 +376,14 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
     .cs .dkpi .lab{color:var(--mute);font-size:13px}
     .cs .dkpi .val{font-size:24px;font-weight:800;margin:2px 0}
     .cs .dkpi .sub{color:var(--mute);font-size:12px}
+
+    .cs .btbox{background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:14px;margin-bottom:16px}
+    .cs .btbox .verdict{display:inline-block;background:rgba(61,220,151,.14);color:#3ddc97;border:1px solid rgba(61,220,151,.5);border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;margin-left:8px;vertical-align:middle}
+    .cs .btgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+    .cs .btcell .lab{color:var(--mute);font-size:12px}
+    .cs .btcell .val{font-size:17px;font-weight:800;margin-top:2px}
+    .cs .btcell .sub{color:var(--mute);font-size:12px}
+    .cs .btnote{color:var(--mute);font-size:12px;margin-top:10px}
     .cs .chartbox{background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:12px;margin-bottom:16px}
     @media (max-width:900px){.cs .perf{grid-template-columns:1fr}.cs .wlist{max-height:420px}}
     </style>
@@ -982,6 +990,29 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
       +'<text x="'+(W-P)+'" y="'+(H-6)+'" fill="#8fa3b8" font-size="12" text-anchor="end">'+dt(pts[pts.length-1].t)+'</text></svg>'
       +'<div style="color:var(--mute);font-size:12px;margin-top:4px">청산 순서대로 거래 PnL을 더한 값 · '+ct.length+'건</div>';
   }
+
+  const BT180 = {"메이저와 주식 HIP-3": {"n": 9, "wr": 44.44, "ret": 12.52, "r1": 31.99, "r2": -3.06, "ln": 5, "lr": 22.78, "sn": 4, "sr": -0.31, "hip": 8, "hr": 10.39, "hold": 132.76, "mdd": -253.08, "coins": [["xyz:PURRDAT", 4], ["xyz:ANT", 2], ["xyz:ICE", 2]], "verdict": "표본 부족 (9건)"}, "3차 주식·알트 숏": {"n": 77, "wr": 80.52, "ret": 6.87, "r1": 6.01, "r2": 7.71, "ln": 9, "lr": -1.72, "sn": 68, "sr": 8.01, "hip": 21, "hr": 5.96, "hold": 118.25, "mdd": -337.85, "coins": [["INJ", 8], ["xyz:SKHX", 5], ["UNI", 5]], "verdict": "상위 · 숏 스윙 본체, 승률 81%"}, "3차 알트 롱": {"n": 31, "wr": 64.52, "ret": 6.74, "r1": 14.64, "r2": -0.66, "ln": 31, "lr": 6.74, "sn": 0, "sr": 0, "hip": 0, "hr": 0, "hold": 47.63, "mdd": -414.86, "coins": [["ZEC", 11], ["PUMP", 4], ["ENA", 4]], "verdict": "롱 전용 · 뒤 절반 마이너스"}, "3차 HYPE 숏 스윙": {"n": 17, "wr": 70.59, "ret": 6.01, "r1": 5.85, "r2": 6.15, "ln": 8, "lr": 8.38, "sn": 9, "sr": 3.9, "hip": 0, "hr": 0, "hold": 41.63, "mdd": -53.92, "coins": [["HYPE", 9], ["PURR", 6], ["ETH", 2]], "verdict": "표본 작음 (17건)"}, "3차 HIP-3·알트 숏": {"n": 62, "wr": 56.45, "ret": 5.97, "r1": 2.91, "r2": 9.02, "ln": 18, "lr": 4.27, "sn": 44, "sr": 6.66, "hip": 41, "hr": 4.19, "hold": 63.15, "mdd": -1047.52, "coins": [["xyz:SKHX", 5], ["BTC", 5], ["xyz:NVDA", 4]], "verdict": "상위 · 숏+롱 둘 다 플러스"}, "3차 BTC 숏 스윙": {"n": 20, "wr": 70.0, "ret": 5.73, "r1": 8.59, "r2": 2.87, "ln": 10, "lr": -0.13, "sn": 10, "sr": 11.58, "hip": 2, "hr": 2.57, "hold": 40.6, "mdd": -75.19, "coins": [["BTC", 10], ["ETH", 5], ["xyz:GOLD", 2]], "verdict": "표본 작음 (20건), 숏만 강함"}, "3차 숏 스윙": {"n": 58, "wr": 70.69, "ret": 5.35, "r1": 2.31, "r2": 8.38, "ln": 7, "lr": 1.57, "sn": 51, "sr": 5.86, "hip": 35, "hr": 6.02, "hold": 139.04, "mdd": -260.15, "coins": [["UNI", 4], ["xyz:XYZ100", 4], ["BTC", 4]], "verdict": "상위 · 느린 숏 스윙"}, "바스켓 + ETH 페어": {"n": 17, "wr": 41.18, "ret": 4.67, "r1": 13.7, "r2": -3.36, "ln": 6, "lr": 0.11, "sn": 11, "sr": 7.16, "hip": 12, "hr": -2.53, "hold": 1.17, "mdd": -324.34, "coins": [["xyz:NBIS", 4], ["xyz:LITE", 3], ["ETH", 3]], "verdict": "보유 1.2시간 초단타, 뒤 절반 마이너스"}, "3차 BTC·나스닥 매크로": {"n": 58, "wr": 65.52, "ret": 2.14, "r1": 1.95, "r2": 2.32, "ln": 36, "lr": 2.47, "sn": 22, "sr": 1.59, "hip": 11, "hr": 3.15, "hold": 30.97, "mdd": -90.02, "coins": [["BTC", 27], ["ETH", 19], ["xyz:XYZ100", 5]], "verdict": "상위 · 안정적, 낙폭 최소"}, "알트 스윙 2~4주": {"n": 708, "wr": 45.62, "ret": 0.34, "r1": 0.12, "r2": 0.55, "ln": 343, "lr": 0.1, "sn": 365, "sr": 0.56, "hip": 313, "hr": 0.59, "hold": 1.94, "mdd": -1183.91, "coins": [["BTC", 73], ["HYPE", 71], ["xyz:CL", 55]], "verdict": "708건 초단타, 건당 +0.34%"}, "3차 알트 펌핑 선행": {"n": 50, "wr": 46.0, "ret": 0.34, "r1": 1.21, "r2": -0.54, "ln": 39, "lr": -0.11, "sn": 11, "sr": 1.91, "hip": 29, "hr": 2.72, "hold": 93.06, "mdd": -562.75, "coins": [["xyz:SMSN", 4], ["xyz:KIOXIA", 3], ["xyz:GOOGL", 3]], "verdict": "건당 +0.34%, 뒤 절반 마이너스"}, "ENA고래": {"n": 29, "wr": 75.86, "ret": -0.09, "r1": -0.8, "r2": 0.58, "ln": 10, "lr": -1.77, "sn": 19, "sr": 0.8, "hip": 17, "hr": 1.08, "hold": 11.04, "mdd": -325.96, "coins": [["ETH", 5], ["ZEC", 5], ["xyz:SP500", 5]], "verdict": "규모 지배적, 실력 중립"}, "1티어 A, 알트 바스켓": {"n": 4, "wr": 50.0, "ret": -1.3, "r1": -4.3, "r2": 1.69, "ln": 3, "lr": -0.3, "sn": 1, "sr": -4.31, "hip": 0, "hr": 0, "hold": 16.34, "mdd": -86.03, "coins": [["ZEC", 2], ["ENA", 1], ["NEAR", 1]], "verdict": "표본 부족 (4건)"}, "3차 ZEC·HYPE 롱": {"n": 22, "wr": 63.64, "ret": -3.78, "r1": 4.01, "r2": -11.56, "ln": 20, "lr": -4.34, "sn": 2, "sr": 1.85, "hip": 3, "hr": 4.17, "hold": 21.51, "mdd": -1305.65, "coins": [["HYPE", 12], ["ZEC", 5], ["xyz:SPCX", 1]], "verdict": "뒤 절반 -11.56% 붕괴"}, "3차 메이저·HIP-3": {"n": 112, "wr": 50.89, "ret": -8.43, "r1": -8.78, "r2": -8.08, "ln": 64, "lr": -27.08, "sn": 48, "sr": 16.43, "hip": 83, "hr": -12.61, "hold": 10.39, "mdd": -10442.9, "coins": [["xyz:CL", 29], ["xyz:XYZ100", 23], ["xyz:DRAM", 8]], "verdict": "롱 -27% 재앙, 숏만 +16%"}, "VVV 신호": {"n": 25, "wr": 24.0, "ret": -22.06, "r1": -34.3, "r2": -10.76, "ln": 24, "lr": -22.98, "sn": 1, "sr": 0.03, "hip": 0, "hr": 0, "hold": 27.72, "mdd": -5514.19, "coins": [["BTC", 15], ["VVV", 7], ["ZEC", 3]], "verdict": "건당 -22%, 카피 금지급"}, "ZEC 신호": {"n": 4, "wr": 50.0, "ret": -29.06, "r1": -47.6, "r2": -10.51, "ln": 4, "lr": -29.06, "sn": 0, "sr": 0, "hip": 0, "hr": 0, "hold": 263.25, "mdd": -1261.8, "coins": [["ZEC", 3], ["HYPE", 1]], "verdict": "표본 부족·큰 마이너스"}};
+  function btSection(name){
+    const b = BT180[name];
+    const head = '<h3>180일 백테스트 분석</h3>';
+    const note = '<div class="btnote">180일 청산 기록 · 건당 고정 $1,000 · 5분 지연 체결 가정 · 실제 사이징과 다름</div>';
+    if(!b) return head + '<div class="btbox"><div class="none2">청산 기록 없음</div>' + note + '</div>';
+    const pc = v => (v>0?'+':'') + Number(v).toFixed(2) + '%';
+    const cell = (lab,val,sub,clsV) => '<div class="btcell"><div class="lab">'+lab+'</div><div class="val '+(clsV||'')+'">'+val+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>';
+    const coins = (b.coins||[]).map(c=>esc(c[0])+' '+c[1]+'건').join(' · ');
+    return head + '<div class="btbox">'
+      + '<div style="font-weight:800;font-size:16px">건당 <span class="'+cls(b.ret)+'">'+pc(b.ret)+'</span><span class="verdict">'+esc(b.verdict)+'</span></div>'
+      + '<div class="btgrid">'
+      + cell('청산 · 승률', b.n+'건 · '+Number(b.wr).toFixed(1)+'%', '')
+      + cell('앞 / 뒤 절반 건당', '<span class="'+cls(b.r1)+'">'+pc(b.r1)+'</span> / <span class="'+cls(b.r2)+'">'+pc(b.r2)+'</span>', '기간 분리')
+      + cell('롱', b.ln+'건', b.ln?pc(b.lr):'-', cls(b.lr))
+      + cell('숏', b.sn+'건', b.sn?pc(b.sr):'-', cls(b.sr))
+      + cell('HIP-3', b.hip+'건', b.hip?pc(b.hr):'-', cls(b.hr))
+      + cell('보유 중앙값', Number(b.hold).toFixed(1)+'시간', '')
+      + cell('최대 낙폭', '-$'+Math.abs(Math.round(b.mdd)).toLocaleString(), '건당 $1,000 기준', 'neg')
+      + cell('주요 코인', coins || '-', '')
+      + '</div>' + note + '</div>';
+  }
   function detail(w){
     const ct=w.closedTrades||[];
     const rows=ct.slice().reverse().map(c=>{
@@ -999,7 +1030,7 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
       +'<div class="dkpi"><div class="lab">자산</div><div class="val">'+fmt$(w.equity)+'</div><div class="sub">최대낙폭 -'+Number(w.maxDrawdownPct||0).toFixed(2)+'%</div></div>'
       +'</div>'
       +'<h3 style="margin-top:0">누적 PnL 추이</h3><div class="chartbox">'+chart(ct)+'</div>'
-      +'<h3>청산 거래 '+(w.closedCount||0)+'건</h3>'
+      +btSection(w.name)+'<h3>청산 거래 '+(w.closedCount||0)+'건</h3>'
       +(ct.length?'<div class="tscroll"><table><thead><tr><th>코인</th><th class="r">PnL</th><th class="r">진입</th><th class="r">청산</th><th class="r">보유기간</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="none2">청산 거래 없음</div>');
   }
   function renderPerf(){

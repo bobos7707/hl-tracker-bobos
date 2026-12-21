@@ -360,7 +360,7 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
     <h3>보유 포지션</h3>
     <div id="csPos" class="posgrid"></div>
     <h3>지갑별</h3>
-    <div class="tscroll"><table><thead><tr><th>지갑</th><th class="r">자산</th><th class="r">수익률</th><th class="r">실현손익</th><th class="r">청산</th><th class="r">승/패</th><th class="r">보유</th></tr></thead><tbody id="csWallets"></tbody></table></div>
+    <div class="tscroll"><table><thead><tr><th>지갑</th><th class="r">자산</th><th class="r">수익률</th><th class="r">실현손익</th><th class="r">청산</th><th class="r">승/패</th><th class="r">승률</th><th class="r">보유</th></tr></thead><tbody id="csWallets"></tbody></table></div>
   </section>
 </main>
 </div>
@@ -892,7 +892,15 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
     '<div class="nums"><div><span>수량</span>'+Number(x.qty).toLocaleString('en-US',{maximumFractionDigits:4})+'</div>'+
     '<div><span>평균진입가</span>'+Number(x.avgEntry).toLocaleString('en-US',{maximumFractionDigits:4})+'</div></div></div>';
   }).join(''):'<div class="none2">보유 없음</div>';
-  document.querySelector('#csWallets').innerHTML=(s.wallets||[]).map(w=>'<tr><td>'+esc(w.name)+'</td><td class="r">'+fmt$(w.equity)+'</td><td class="r '+cls(w.returnPct)+'">'+pct(w.returnPct)+'</td><td class="r '+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</td><td class="r">'+(w.closedCount||0)+'</td><td class="r">'+(w.wins||0)+'/'+(w.losses||0)+'</td><td class="r">'+(w.openCount||0)+'</td></tr>').join('');
+  const wr=w=>w.winRate!=null?Number(w.winRate).toFixed(1)+'%':(w.closedCount?((w.wins||0)/w.closedCount*100).toFixed(1)+'%':'-');
+  const dt=ms=>ms?new Date(ms).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'-';
+  document.querySelector('#csWallets').innerHTML=(s.wallets||[]).map((w,i)=>{
+   const ct=w.closedTrades||[];let cum=0;
+   const rows=ct.map(c=>{cum+=Number(c.pnl||0);return '<tr><td>'+esc(c.coin)+(c.hip3?' (HIP-3)':'')+'</td><td class="r '+cls(c.pnl)+'">'+fmt$(c.pnl)+'</td><td class="r '+cls(cum)+'">'+fmt$(cum)+'</td><td class="r">'+dt(c.openedAt)+' → '+dt(c.closedAt)+'</td></tr>'}).join('');
+   const det='<tr id="csdet'+i+'" style="display:none"><td colspan="8"><b>'+esc(w.name)+'</b> · 승률 '+wr(w)+' · 누적 실현손익 <span class="'+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</span> · 청산 '+(w.closedCount||0)+'건 ('+(w.wins||0)+'승 '+(w.losses||0)+'패)'+(ct.length?'<table style="width:100%;margin-top:6px"><thead><tr><th>코인</th><th class="r">PnL</th><th class="r">누적</th><th class="r">진입 → 청산</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div style="margin-top:6px;opacity:.7">청산 거래 없음</div>')+'</td></tr>';
+   return '<tr style="cursor:pointer" data-det="'+i+'"><td>'+esc(w.name)+'</td><td class="r">'+fmt$(w.equity)+'</td><td class="r '+cls(w.returnPct)+'">'+pct(w.returnPct)+'</td><td class="r '+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</td><td class="r">'+(w.closedCount||0)+'</td><td class="r">'+(w.wins||0)+'/'+(w.losses||0)+'</td><td class="r">'+wr(w)+'</td><td class="r">'+(w.openCount||0)+'</td></tr>'+det;
+  }).join('');
+  document.querySelectorAll('#csWallets tr[data-det]').forEach(tr=>tr.onclick=()=>{const e=document.getElementById('csdet'+tr.dataset.det);e.style.display=e.style.display==='none'?'':'none';});
  }catch(e){document.querySelector('#csUpd').textContent='섀도우 데이터 불러오기 실패';}
 })();
 </script>

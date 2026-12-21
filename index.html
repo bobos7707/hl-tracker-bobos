@@ -395,7 +395,7 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
     <h3>보유 포지션</h3>
     <div id="csPos" class="posgrid"></div>
     <h3>지갑별</h3>
-    <div class="tscroll"><table><thead><tr><th>지갑</th><th class="r">자산</th><th class="r">수익률</th><th class="r">실현손익</th><th class="r">청산</th><th class="r">승/패</th><th class="r">승률</th><th class="r">미실현</th><th class="r">보유</th></tr></thead><tbody id="csWallets"></tbody></table></div>
+    <div class="tscroll"><table><thead><tr><th>지갑</th><th class="r">자산</th><th class="r">수익률</th><th class="r">실현손익</th><th class="r">청산</th><th class="r">승/패</th><th class="r">승률</th><th class="r">미실현</th><th class="r">총 PnL</th><th class="r">보유</th></tr></thead><tbody id="csWallets"></tbody></table></div>
     </div>
     <div id="csPanePerf" style="display:none">
       <div class="sortrow"><span style="color:var(--mute);font-size:13px" id="csWalletCnt"></span><span style="flex:1"></span>
@@ -925,6 +925,8 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
    kpi('수익률',pct(t.returnPct),cls(t.returnPct),'',true)+
    kpi('실현손익',fmt$(t.realizedPnl),cls(t.realizedPnl))+
    kpi('미실현 합산',fmt$(t.unrealizedPnl),cls(t.unrealizedPnl))+
+   kpi('총 PnL',fmt$(t.totalPnl??((t.realizedPnl||0)+(t.unrealizedPnl||0))),cls(t.totalPnl??((t.realizedPnl||0)+(t.unrealizedPnl||0))))+
+   kpi('승률',(t.winRate!=null?Number(t.winRate).toFixed(1)+'%':(t.closedCount?((t.wins||0)/t.closedCount*100).toFixed(1)+'%':'-')),'','승 '+(t.wins||0)+' · 패 '+(t.losses||0))+
    kpi('보유',(t.openCount||0)+'건','','HIP-3 '+(t.openHip3Count||0)+'건')+
    kpi('수수료',fmt$(t.fees))+
    kpi('펀딩',fmt$(t.funding),cls(t.funding));
@@ -945,7 +947,7 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
   document.querySelector('#csWallets').innerHTML=(s.wallets||[]).map((w,i)=>{
    const ct=w.closedTrades||[];let cum=0;
    const rows=ct.map(c=>{cum+=Number(c.pnl||0);return '<tr><td>'+esc(c.coin)+(c.hip3?' (HIP-3)':'')+'</td><td class="r '+cls(c.pnl)+'">'+fmt$(c.pnl)+'</td><td class="r '+cls(cum)+'">'+fmt$(cum)+'</td><td class="r">'+dt(c.openedAt)+' → '+dt(c.closedAt)+'</td></tr>'}).join('');
-   const det='<tr id="csdet'+i+'" style="display:none"><td colspan="9"><b>'+esc(w.name)+'</b> · 승률 '+wr(w)+' · 누적 실현손익 <span class="'+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</span> · 청산 '+(w.closedCount||0)+'건 ('+(w.wins||0)+'승 '+(w.losses||0)+'패)'+(ct.length?'<table style="width:100%;margin-top:6px"><thead><tr><th>코인</th><th class="r">PnL</th><th class="r">누적</th><th class="r">진입 → 청산</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div style="margin-top:6px;opacity:.7">청산 거래 없음</div>')+'</td></tr>';
+   const det='<tr id="csdet'+i+'" style="display:none"><td colspan="10"><b>'+esc(w.name)+'</b> · 승률 '+wr(w)+' · 누적 실현손익 <span class="'+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</span> · 청산 '+(w.closedCount||0)+'건 ('+(w.wins||0)+'승 '+(w.losses||0)+'패)'+(ct.length?'<table style="width:100%;margin-top:6px"><thead><tr><th>코인</th><th class="r">PnL</th><th class="r">누적</th><th class="r">진입 → 청산</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div style="margin-top:6px;opacity:.7">청산 거래 없음</div>')+'</td></tr>';
    return '<tr style="cursor:pointer" data-det="'+i+'"><td>'+esc(w.name)+'</td><td class="r">'+fmt$(w.equity)+'</td><td class="r '+cls(w.returnPct)+'">'+pct(w.returnPct)+'</td><td class="r '+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</td><td class="r">'+(w.closedCount||0)+'</td><td class="r">'+(w.wins||0)+'/'+(w.losses||0)+'</td><td class="r">'+wr(w)+'</td><td class="r">'+(w.openCount||0)+'</td></tr>'+det;
   }).join('');
   document.querySelectorAll('#csWallets tr[data-det]').forEach(tr=>tr.onclick=()=>{const e=document.getElementById('csdet'+tr.dataset.det);e.style.display=e.style.display==='none'?'':'none';});
@@ -987,6 +989,7 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
       +'<div class="dkpi"><div class="lab">승률</div><div class="val">'+wr(w)+'</div><div class="sub">'+(w.wins||0)+'승 '+(w.losses||0)+'패</div></div>'
       +'<div class="dkpi"><div class="lab">누적 실현 PnL</div><div class="val '+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</div><div class="sub">수익률 '+pct(w.returnPct)+'</div></div>'
       +'<div class="dkpi"><div class="lab">미실현 합산</div><div class="val '+cls(w.unrealizedPnl)+'">'+fmt$(w.unrealizedPnl)+'</div><div class="sub">보유 '+(w.openCount||0)+'개 기준</div></div>'
+      +'<div class="dkpi"><div class="lab">총 PnL</div><div class="val '+cls(w.totalPnl??((w.realizedPnl||0)+(w.unrealizedPnl||0)))+'">'+fmt$(w.totalPnl??((w.realizedPnl||0)+(w.unrealizedPnl||0)))+'</div><div class="sub">실현+미실현</div></div>'
       +'<div class="dkpi"><div class="lab">청산</div><div class="val">'+(w.closedCount||0)+'건</div><div class="sub">보유 '+(w.openCount||0)+'개</div></div>'
       +'<div class="dkpi"><div class="lab">자산</div><div class="val">'+fmt$(w.equity)+'</div><div class="sub">최대낙폭 -'+Number(w.maxDrawdownPct||0).toFixed(2)+'%</div></div>'
       +'</div>'

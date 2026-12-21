@@ -1,11 +1,11 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797860377000,
+  "updatedAt": 1797860681000,
   "total": {
-   "equity": 182599.23,
+   "equity": 182593.91,
    "initialEquity": 180000.0,
-   "returnPct": 1.444,
+   "returnPct": 1.441,
    "realizedPnl": 2566.92,
    "fees": 67.57,
    "funding": -6.94,
@@ -19,19 +19,19 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 9974.23,
-    "returnPct": -0.258,
+    "equity": 9959.12,
+    "returnPct": -0.409,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 1.039,
+    "maxDrawdownPct": 1.049,
     "openCount": 1
    },
    {
     "name": "바스켓 + ETH 페어",
     "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
-    "equity": 9999.11,
+    "equity": 9999.08,
     "returnPct": -0.009,
     "realizedPnl": 0.0,
     "closedCount": 0,
@@ -67,8 +67,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 12136.81,
-    "returnPct": 21.368,
+    "equity": 12151.95,
+    "returnPct": 21.52,
     "realizedPnl": 2081.39,
     "closedCount": 1,
     "wins": 1,
@@ -115,8 +115,8 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 9995.13,
-    "returnPct": -0.049,
+    "equity": 9995.18,
+    "returnPct": -0.048,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -139,8 +139,8 @@
    {
     "name": "3차 알트 롱",
     "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
-    "equity": 9997.66,
-    "returnPct": -0.023,
+    "equity": 9997.91,
+    "returnPct": -0.021,
     "realizedPnl": 0.2,
     "closedCount": 0,
     "wins": 0,
@@ -223,8 +223,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10507.52,
-    "returnPct": 5.075,
+    "equity": 10501.88,
+    "returnPct": 5.019,
     "realizedPnl": 489.56,
     "closedCount": 1,
     "wins": 1,

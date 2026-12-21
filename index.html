@@ -359,7 +359,7 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
     .cs .sortbtn{background:var(--p2);border:1px solid var(--line2);color:var(--mute);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
     .cs .sortbtn.on{background:#e8eef6;color:#0b1220}
     .cs .perf{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;align-items:start}
-    .cs .wlist{display:flex;flex-direction:column;gap:8px;max-height:720px;overflow:auto;padding-right:4px}
+    .cs .wlist{display:flex;flex-direction:column;gap:8px}
     .cs .wcard{background:var(--p2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
     .cs .wcard:hover{border-color:var(--sky)}
     .cs .wcard.sel{border-color:var(--sky);box-shadow:0 0 0 1px var(--sky)}
@@ -385,7 +385,7 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
     .cs .btcell .sub{color:var(--mute);font-size:12px}
     .cs .btnote{color:var(--mute);font-size:12px;margin-top:10px}
     .cs .chartbox{background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:12px;margin-bottom:16px}
-    @media (max-width:900px){.cs .perf{grid-template-columns:1fr}.cs .wlist{max-height:420px}}
+    @media (max-width:900px){.cs .perf{grid-template-columns:1fr}}
     </style>
     <div class="ph"><h2>카피 섀도우<span class="paper">페이퍼 · 실매매 아님</span></h2><span class="sp"></span><span id="csUpd">불러오는 중…</span></div>
     <div class="tabs">
@@ -975,7 +975,7 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
   function chart(ct){
     if(!ct.length) return '<div class="none2">청산 거래가 쌓이면 누적 PnL 추이가 그려져요</div>';
     let cum=0; const pts=ct.map(c=>{cum+=Number(c.pnl||0);return{t:c.closedAt,v:cum}});
-    const W=720,H=220,P=28, vs=pts.map(p=>p.v), mn=Math.min(0,...vs), mx=Math.max(0,...vs), rg=(mx-mn)||1;
+    const W=720,H=130,P=24, vs=pts.map(p=>p.v), mn=Math.min(0,...vs), mx=Math.max(0,...vs), rg=(mx-mn)||1;
     const X=i=>P+(W-2*P)*(pts.length===1?1:i/(pts.length-1)), Y=v=>H-P-(H-2*P)*((v-mn)/rg);
     const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
     const area=line+' L'+X(pts.length-1).toFixed(1)+' '+(H-P)+' L'+X(0).toFixed(1)+' '+(H-P)+' Z';

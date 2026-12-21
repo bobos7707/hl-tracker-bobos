@@ -350,8 +350,43 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
     .cs td.r,.cs th.r{text-align:right}
     .cs .tscroll{overflow-x:auto}
     @media (max-width:700px){.cs{padding:16px 14px}.cs .ph h2{font-size:21px}.cs .kpi .val{font-size:18px}.cs .kpi.hero .val{font-size:21px}.cs .kpis{grid-template-columns:repeat(2,1fr)}.cs .posgrid{grid-template-columns:1fr}}
+
+    .cs .tabs{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+    .cs .tab{background:transparent;border:1px solid transparent;color:var(--mute);font-size:16px;font-weight:700;padding:8px 16px;border-radius:10px;cursor:pointer}
+    .cs .tab.on{background:var(--p2);border-color:var(--line2);color:var(--fg,#e8eef6)}
+    .cs .tab .cnt{font-size:12px;opacity:.7;margin-left:4px}
+    .cs .sortrow{display:flex;gap:6px;align-items:center;margin:10px 0;flex-wrap:wrap}
+    .cs .sortbtn{background:var(--p2);border:1px solid var(--line2);color:var(--mute);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+    .cs .sortbtn.on{background:#e8eef6;color:#0b1220}
+    .cs .perf{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;align-items:start}
+    .cs .wlist{display:flex;flex-direction:column;gap:8px;max-height:720px;overflow:auto;padding-right:4px}
+    .cs .wcard{background:var(--p2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .cs .wcard:hover{border-color:var(--sky)}
+    .cs .wcard.sel{border-color:var(--sky);box-shadow:0 0 0 1px var(--sky)}
+    .cs .wcard .rank{color:var(--mute);font-size:12px;margin-right:8px}
+    .cs .wcard .nm{font-weight:700;font-size:15px}
+    .cs .wcard .sub{color:var(--mute);font-size:12px;margin-top:2px}
+    .cs .wcard .pnl{font-weight:800;font-size:16px;white-space:nowrap}
+    .cs .detail{background:var(--p2);border:1px solid var(--line2);border-radius:14px;padding:18px}
+    .cs .detail h4{margin:0 0 14px;font-size:20px}
+    .cs .detail h4 .addr{color:var(--sky);font-size:13px;font-weight:600;margin-left:8px}
+    .cs .detail h4 .paper2{background:rgba(246,184,74,.16);color:var(--twap);border:1px solid var(--twap);border-radius:999px;font-size:12px;padding:2px 10px;margin-left:8px}
+    .cs .dkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+    .cs .dkpi{background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+    .cs .dkpi .lab{color:var(--mute);font-size:13px}
+    .cs .dkpi .val{font-size:24px;font-weight:800;margin:2px 0}
+    .cs .dkpi .sub{color:var(--mute);font-size:12px}
+    .cs .chartbox{background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:12px;margin-bottom:16px}
+    @media (max-width:900px){.cs .perf{grid-template-columns:1fr}.cs .wlist{max-height:420px}}
     </style>
     <div class="ph"><h2>카피 섀도우<span class="paper">페이퍼 · 실매매 아님</span></h2><span class="sp"></span><span id="csUpd">불러오는 중…</span></div>
+    <div class="tabs">
+      <button class="tab on" id="csTabAll">전체 현황</button>
+      <button class="tab" id="csTabPerf">지갑별 성적<span class="cnt" id="csPerfCnt"></span></button>
+      <span style="flex:1"></span>
+      <span style="color:var(--mute);font-size:13px;align-self:center">지갑을 누르면 승률·누적 PnL·청산 내역</span>
+    </div>
+    <div id="csPaneAll">
     <div id="csTotal" class="kpis"></div>
     <div class="progwrap">
       <div class="proglab"><span>판정 진행도</span><b id="csProg">청산 0 / 50건</b><span id="csWL" style="color:var(--mute)"></span></div>
@@ -361,6 +396,18 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
     <div id="csPos" class="posgrid"></div>
     <h3>지갑별</h3>
     <div class="tscroll"><table><thead><tr><th>지갑</th><th class="r">자산</th><th class="r">수익률</th><th class="r">실현손익</th><th class="r">청산</th><th class="r">승/패</th><th class="r">승률</th><th class="r">보유</th></tr></thead><tbody id="csWallets"></tbody></table></div>
+    </div>
+    <div id="csPanePerf" style="display:none">
+      <div class="sortrow"><span style="color:var(--mute);font-size:13px" id="csWalletCnt"></span><span style="flex:1"></span>
+        <button class="sortbtn on" data-sort="pnl">누적 PnL순</button>
+        <button class="sortbtn" data-sort="wr">승률순</button>
+        <button class="sortbtn" data-sort="closed">청산순</button>
+      </div>
+      <div class="perf">
+        <div class="wlist" id="csWList"></div>
+        <div class="detail" id="csDetail"></div>
+      </div>
+    </div>
   </section>
 </main>
 </div>
@@ -901,6 +948,65 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
    return '<tr style="cursor:pointer" data-det="'+i+'"><td>'+esc(w.name)+'</td><td class="r">'+fmt$(w.equity)+'</td><td class="r '+cls(w.returnPct)+'">'+pct(w.returnPct)+'</td><td class="r '+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</td><td class="r">'+(w.closedCount||0)+'</td><td class="r">'+(w.wins||0)+'/'+(w.losses||0)+'</td><td class="r">'+wr(w)+'</td><td class="r">'+(w.openCount||0)+'</td></tr>'+det;
   }).join('');
   document.querySelectorAll('#csWallets tr[data-det]').forEach(tr=>tr.onclick=()=>{const e=document.getElementById('csdet'+tr.dataset.det);e.style.display=e.style.display==='none'?'':'none';});
+
+  // 지갑별 성적 탭
+  const wallets=(s.wallets||[]).slice();
+  document.querySelector('#csPerfCnt').textContent=wallets.length;
+  document.querySelector('#csWalletCnt').textContent='지갑 '+wallets.length+'개';
+  let sortKey='pnl', selAddr=null;
+  const sorted=()=>wallets.slice().sort((a,b)=> sortKey==='wr' ? ((b.winRate??-1)-(a.winRate??-1)) : sortKey==='closed' ? ((b.closedCount||0)-(a.closedCount||0)) : ((b.realizedPnl||0)-(a.realizedPnl||0)));
+  const shortAddr=a=>a?a.slice(0,6)+'…'+a.slice(-4):'';
+  function chart(ct){
+    if(!ct.length) return '<div class="none2">청산 거래가 쌓이면 누적 PnL 추이가 그려져요</div>';
+    let cum=0; const pts=ct.map(c=>{cum+=Number(c.pnl||0);return{t:c.closedAt,v:cum}});
+    const W=720,H=220,P=28, vs=pts.map(p=>p.v), mn=Math.min(0,...vs), mx=Math.max(0,...vs), rg=(mx-mn)||1;
+    const X=i=>P+(W-2*P)*(pts.length===1?1:i/(pts.length-1)), Y=v=>H-P-(H-2*P)*((v-mn)/rg);
+    const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
+    const area=line+' L'+X(pts.length-1).toFixed(1)+' '+(H-P)+' L'+X(0).toFixed(1)+' '+(H-P)+' Z';
+    const col=pts[pts.length-1].v>=0?'#3ddc97':'#ff6b7f';
+    return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block">'
+      +'<path d="'+area+'" fill="'+col+'" opacity="0.14"/>'
+      +'<path d="'+line+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>'
+      +pts.map((p,i)=>'<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="3.5" fill="'+col+'"/>').join('')
+      +'<text x="'+P+'" y="18" fill="#8fa3b8" font-size="13">'+fmt$(pts[0].v)+'</text>'
+      +'<text x="'+(W-P)+'" y="18" fill="'+col+'" font-size="15" font-weight="700" text-anchor="end">'+fmt$(pts[pts.length-1].v)+'</text>'
+      +'<text x="'+P+'" y="'+(H-6)+'" fill="#8fa3b8" font-size="12">'+dt(pts[0].t)+'</text>'
+      +'<text x="'+(W-P)+'" y="'+(H-6)+'" fill="#8fa3b8" font-size="12" text-anchor="end">'+dt(pts[pts.length-1].t)+'</text></svg>'
+      +'<div style="color:var(--mute);font-size:12px;margin-top:4px">청산 순서대로 거래 PnL을 더한 값 · '+ct.length+'건</div>';
+  }
+  function detail(w){
+    const ct=w.closedTrades||[];
+    const rows=ct.slice().reverse().map(c=>{
+      const hrs=c.openedAt&&c.closedAt?Math.max(0,Math.round((c.closedAt-c.openedAt)/3600000))+'시간':'-';
+      return '<tr><td>'+esc(c.coin)+(c.hip3?' <span class="badge hip3">HIP-3</span>':'')+'</td><td class="r '+cls(c.pnl)+'">'+fmt$(c.pnl)+'</td><td class="r">'+dt(c.openedAt)+'</td><td class="r">'+dt(c.closedAt)+'</td><td class="r">'+hrs+'</td></tr>';
+    }).join('');
+    document.querySelector('#csDetail').innerHTML=
+      '<h4>'+esc(w.name)+'<span class="addr">'+shortAddr(w.address)+'</span><span class="paper2">페이퍼 기준</span></h4>'
+      +'<div class="dkpis">'
+      +'<div class="dkpi"><div class="lab">승률</div><div class="val">'+wr(w)+'</div><div class="sub">'+(w.wins||0)+'승 '+(w.losses||0)+'패</div></div>'
+      +'<div class="dkpi"><div class="lab">누적 실현 PnL</div><div class="val '+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</div><div class="sub">수익률 '+pct(w.returnPct)+'</div></div>'
+      +'<div class="dkpi"><div class="lab">청산</div><div class="val">'+(w.closedCount||0)+'건</div><div class="sub">보유 '+(w.openCount||0)+'개</div></div>'
+      +'<div class="dkpi"><div class="lab">자산</div><div class="val">'+fmt$(w.equity)+'</div><div class="sub">최대낙폭 -'+Number(w.maxDrawdownPct||0).toFixed(2)+'%</div></div>'
+      +'</div>'
+      +'<h3 style="margin-top:0">누적 PnL 추이</h3><div class="chartbox">'+chart(ct)+'</div>'
+      +'<h3>청산 거래 '+(w.closedCount||0)+'건</h3>'
+      +(ct.length?'<div class="tscroll"><table><thead><tr><th>코인</th><th class="r">PnL</th><th class="r">진입</th><th class="r">청산</th><th class="r">보유기간</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="none2">청산 거래 없음</div>');
+  }
+  function renderPerf(){
+    const list=sorted();
+    if(!selAddr||!list.some(w=>w.address===selAddr)) selAddr=(list.find(w=>w.closedCount)||list[0]||{}).address;
+    document.querySelector('#csWList').innerHTML=list.map((w,i)=>
+      '<div class="wcard'+(w.address===selAddr?' sel':'')+'" data-addr="'+esc(w.address)+'"><div><span class="rank">'+(i+1)+'</span><span class="nm">'+esc(w.name)+'</span>'
+      +'<div class="sub">승률 '+wr(w)+' · 청산 '+(w.closedCount||0)+'건 ('+(w.wins||0)+'승 '+(w.losses||0)+'패)</div></div>'
+      +'<div class="pnl '+cls(w.realizedPnl)+'">'+(w.realizedPnl>0?'+':'')+fmt$(w.realizedPnl)+'</div></div>').join('');
+    document.querySelectorAll('#csWList .wcard').forEach(el=>el.onclick=()=>{selAddr=el.dataset.addr;renderPerf();});
+    const w=list.find(x=>x.address===selAddr); if(w) detail(w);
+  }
+  document.querySelectorAll('.cs .sortbtn').forEach(b=>b.onclick=()=>{sortKey=b.dataset.sort;document.querySelectorAll('.cs .sortbtn').forEach(x=>x.classList.toggle('on',x===b));renderPerf();});
+  const tabAll=document.querySelector('#csTabAll'), tabPerf=document.querySelector('#csTabPerf');
+  tabAll.onclick=()=>{tabAll.classList.add('on');tabPerf.classList.remove('on');document.querySelector('#csPaneAll').style.display='';document.querySelector('#csPanePerf').style.display='none';};
+  tabPerf.onclick=()=>{tabPerf.classList.add('on');tabAll.classList.remove('on');document.querySelector('#csPanePerf').style.display='';document.querySelector('#csPaneAll').style.display='none';renderPerf();};
+  renderPerf();
  }catch(e){document.querySelector('#csUpd').textContent='섀도우 데이터 불러오기 실패';}
 })();
 </script>

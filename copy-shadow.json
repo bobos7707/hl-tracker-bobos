@@ -1,13 +1,13 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797847790000,
+  "updatedAt": 1797848105000,
   "total": {
-   "equity": 182515.85,
+   "equity": 182518.99,
    "initialEquity": 180000.0,
-   "returnPct": 1.398,
+   "returnPct": 1.399,
    "realizedPnl": 2566.92,
-   "fees": 66.01,
+   "fees": 66.03,
    "funding": -6.91,
    "closedCount": 3,
    "wins": 2,
@@ -19,8 +19,8 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 9963.96,
-    "returnPct": -0.36,
+    "equity": 9962.32,
+    "returnPct": -0.377,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -67,8 +67,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 12024.17,
-    "returnPct": 20.242,
+    "equity": 12033.66,
+    "returnPct": 20.337,
     "realizedPnl": 2081.39,
     "closedCount": 1,
     "wins": 1,
@@ -115,8 +115,8 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 9992.76,
-    "returnPct": -0.072,
+    "equity": 9992.91,
+    "returnPct": -0.071,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -139,8 +139,8 @@
    {
     "name": "3차 알트 롱",
     "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
-    "equity": 9998.93,
-    "returnPct": -0.011,
+    "equity": 9998.59,
+    "returnPct": -0.014,
     "realizedPnl": 0.2,
     "closedCount": 0,
     "wins": 0,
@@ -223,8 +223,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10547.25,
-    "returnPct": 5.473,
+    "equity": 10542.73,
+    "returnPct": 5.427,
     "realizedPnl": 489.56,
     "closedCount": 1,
     "wins": 1,
@@ -238,8 +238,8 @@
     "walletName": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
     "coin": "xyz:ANT",
-    "qty": -46.10789343034547,
-    "avgEntry": 151.63220369436502,
+    "qty": -46.3024961533778,
+    "avgEntry": 151.63515545807283,
     "hip3": true,
     "side": "short"
    },

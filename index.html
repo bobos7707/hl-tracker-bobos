@@ -84,7 +84,7 @@ header{background:#0b1017;border-bottom:1px solid var(--line);flex:none}
 .kpi .s{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .v{font-size:20px;font-weight:700;line-height:1.25;white-space:nowrap}
 
-.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(400px,1fr);gap:12px}
+.grid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(330px,.75fr);gap:12px}
 .right{display:grid;grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);gap:12px;min-width:0}
 .panel{display:flex;flex-direction:column;min-height:0;min-width:0}
 .scroll{overflow-y:auto;overflow-x:hidden;min-height:0}
@@ -94,8 +94,8 @@ header{background:#0b1017;border-bottom:1px solid var(--line);flex:none}
   /* 지갑 목록은 표시 개수만큼 자연 높이로 펼치고, 알림/TWAP 패널은 화면 높이에 맞춰 따라옴 */
   .grid{align-items:start}
   .wp .scroll{overflow:visible}
-  .right{position:sticky;top:12px;height:max(540px,calc(100vh - 164px))}
-  .right .panel .scroll{flex:1}
+  .right{position:sticky;top:12px;height:auto;grid-template-rows:auto auto}
+  .right .panel .scroll{max-height:400px}
 }
 @media (max-width:1099px){
   .grid{grid-template-columns:minmax(0,1fr)}

@@ -1,13 +1,13 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797852607000,
+  "updatedAt": 1797852895000,
   "total": {
-   "equity": 182641.03,
+   "equity": 182665.47,
    "initialEquity": 180000.0,
-   "returnPct": 1.467,
+   "returnPct": 1.481,
    "realizedPnl": 2566.92,
-   "fees": 66.69,
+   "fees": 66.7,
    "funding": -6.89,
    "closedCount": 3,
    "wins": 2,
@@ -19,8 +19,8 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10039.54,
-    "returnPct": 0.395,
+    "equity": 10056.88,
+    "returnPct": 0.569,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -67,8 +67,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 12094.95,
-    "returnPct": 20.95,
+    "equity": 12109.75,
+    "returnPct": 21.098,
     "realizedPnl": 2081.39,
     "closedCount": 1,
     "wins": 1,
@@ -115,7 +115,7 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 9991.39,
+    "equity": 9991.38,
     "returnPct": -0.086,
     "realizedPnl": 0.0,
     "closedCount": 0,
@@ -139,13 +139,13 @@
    {
     "name": "3차 알트 롱",
     "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
-    "equity": 9998.27,
-    "returnPct": -0.017,
+    "equity": 9997.94,
+    "returnPct": -0.021,
     "realizedPnl": 0.2,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.019,
+    "maxDrawdownPct": 0.022,
     "openCount": 1
    },
    {
@@ -223,8 +223,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10528.09,
-    "returnPct": 5.281,
+    "equity": 10520.74,
+    "returnPct": 5.207,
     "realizedPnl": 489.56,
     "closedCount": 1,
     "wins": 1,
@@ -238,8 +238,8 @@
     "walletName": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
     "coin": "xyz:ANT",
-    "qty": -55.98147218812493,
-    "avgEntry": 151.69350442618136,
+    "qty": -56.1770463057814,
+    "avgEntry": 151.68957524967146,
     "hip3": true,
     "side": "short"
    },

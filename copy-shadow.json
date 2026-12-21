@@ -1,14 +1,14 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797867276000,
+  "updatedAt": 1797867577000,
   "total": {
-   "equity": 183249.42,
+   "equity": 183211.96,
    "initialEquity": 180000.0,
-   "returnPct": 1.805,
+   "returnPct": 1.784,
    "realizedPnl": 2569.29,
    "fees": 84.0,
-   "funding": -6.84,
+   "funding": -6.83,
    "closedCount": 4,
    "wins": 2,
    "losses": 2,
@@ -19,8 +19,8 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10845.16,
-    "returnPct": 8.452,
+    "equity": 10786.34,
+    "returnPct": 7.863,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -31,13 +31,13 @@
    {
     "name": "바스켓 + ETH 페어",
     "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
-    "equity": 10109.29,
-    "returnPct": 1.093,
+    "equity": 10077.64,
+    "returnPct": 0.776,
     "realizedPnl": 3.45,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.267,
+    "maxDrawdownPct": 0.313,
     "openCount": 3
    },
    {
@@ -67,8 +67,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 11916.85,
-    "returnPct": 19.169,
+    "equity": 11946.3,
+    "returnPct": 19.463,
     "realizedPnl": 2081.39,
     "closedCount": 1,
     "wins": 1,
@@ -115,8 +115,8 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 9993.64,
-    "returnPct": -0.064,
+    "equity": 9993.34,
+    "returnPct": -0.067,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -139,13 +139,13 @@
    {
     "name": "3차 알트 롱",
     "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
-    "equity": 9998.24,
-    "returnPct": -0.018,
+    "equity": 9997.44,
+    "returnPct": -0.026,
     "realizedPnl": 0.2,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "maxDrawdownPct": 0.025,
+    "maxDrawdownPct": 0.027,
     "openCount": 1
    },
    {
@@ -223,8 +223,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10397.45,
-    "returnPct": 3.975,
+    "equity": 10422.12,
+    "returnPct": 4.221,
     "realizedPnl": 488.48,
     "closedCount": 2,
     "wins": 1,

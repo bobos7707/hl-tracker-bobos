@@ -278,7 +278,7 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
       </div>
       <div class="scroll">
         <table class="t wtab">
-          <thead><tr><th scope="col" style="width:26%">지갑</th><th scope="col" style="width:16%">롱 / 숏</th><th scope="col">주요 포지션 (미실현)</th><th scope="col" style="width:14%">진행 TWAP</th></tr></thead>
+          <thead><tr><th scope="col" style="width:19%">지갑</th><th scope="col" style="width:13%">롱 / 숏</th><th scope="col">주요 포지션 (미실현)</th><th scope="col" class="r" style="width:10%">미실현 합산</th><th scope="col" class="r" style="width:9%">승률<span style="font-weight:400"> (섀도우)</span></th><th scope="col" class="r" style="width:10%">총 PnL<span style="font-weight:400"> (섀도우)</span></th><th scope="col" style="width:11%">진행 TWAP</th></tr></thead>
           <tbody id="board"></tbody>
         </table>
       </div>
@@ -794,6 +794,7 @@ function walletRows(){
   });
 }
 function renderBoard(){
+  window.renderBoard=renderBoard;
   const all=walletRows(),now=Date.now(),q=(UI.q||'').trim().toLowerCase();
   const cnt={all:all.length,tw:all.filter(x=>x.live.length).length,pos:all.filter(x=>x.P.length).length,hot:all.filter(x=>now-x.la<864e5).length};
   for(const [k,id] of [['all','cAll'],['tw','cTw'],['pos','cPos'],['hot','cHot']])$('#'+id).textContent=' '+cnt[k];
@@ -804,9 +805,9 @@ function renderBoard(){
   L=L.slice().sort(SORT[UI.ws]||SORT.def);
   const shown=UI.wl==='max'?L:L.slice(0,+UI.wl);
   $('#wcount').textContent=(L.length===all.length?`${all.length}개`:`${L.length} / ${all.length}개`)+(shown.length<L.length?`, ${shown.length}개만 표시`:'')+(W.length>10?', 실시간 구독은 앞 10개':'')+', 행을 누르면 전체 포지션';
-  if(!all.length){$('#board').innerHTML='<tr><td colspan="4" class="none">감시 중인 지갑 없음. 지갑·설정에서 추가하면 됨.</td></tr>';return}
-  if(!L.length){$('#board').innerHTML='<tr><td colspan="4" class="none">조건에 맞는 지갑 없음</td></tr>';return}
-  $('#board').innerHTML=shown.map(({w,s,P,lg,st,live,la})=>{
+  if(!all.length){$('#board').innerHTML='<tr><td colspan="7" class="none">감시 중인 지갑 없음. 지갑·설정에서 추가하면 됨.</td></tr>';return}
+  if(!L.length){$('#board').innerHTML='<tr><td colspan="7" class="none">조건에 맞는 지갑 없음</td></tr>';return}
+  $('#board').innerHTML=shown.map(({w,s,P,lg,st,live,la,upnl})=>{
     const tot=lg+st,op=OPEN.has(w.a),nm=w.n||short(w.a),hot=now-la<30*6e4;
     const tags=(w.x?'<span class="tag">합산 제외</span>':'')+(w.m?'<span class="tag">알림 꺼짐</span>':'');
     const pos=s.err?`<span class="S">조회 실패: ${esc(s.err)}</span>`
@@ -817,8 +818,11 @@ function renderBoard(){
       <td><div class="wn"><button class="exp" aria-expanded="${op}" aria-label="${esc(nm)} 포지션 ${op?'접기':'펼치기'}">${CHEV}</button><div class="nmw"><div class="nm"><span class="nmt" title="${esc(nm)}">${esc(nm)}</span>${hot?'<span class="dot" title="30분 안에 알림"></span>':''}${tags}</div><a class="ad" href="https://hyperdash.com/address/${esc(w.a)}" target="_blank" rel="noopener">${esc(short(w.a))}</a></div></div></td>
       <td><div class="xp"><span class="${lg?'L':'m'}">${s.upd?esc(fmt$(lg)):'-'}</span><span class="${st?'S':'m'}">${s.upd?esc(fmt$(st)):'-'}</span></div><div class="ex">${tot?`<i class="L" style="width:${(lg/tot*100).toFixed(1)}%"></i><i class="S" style="width:${(st/tot*100).toFixed(1)}%"></i>`:''}</div></td>
       <td>${pos}</td>
+      <td class="r ${upnl>0?'L':upnl<0?'S':'m'}" style="font-weight:700">${s.upd?esc(sgn$(upnl)):'-'}</td>
+      <td class="r">${(window.CS_STATS&&CS_STATS[w.a]&&CS_STATS[w.a].winRate!=null)?Number(CS_STATS[w.a].winRate).toFixed(1)+'%':'<span class="m">-</span>'}</td>
+      <td class="r ${(window.CS_STATS&&CS_STATS[w.a]&&CS_STATS[w.a].totalPnl>0)?'L':(window.CS_STATS&&CS_STATS[w.a]&&CS_STATS[w.a].totalPnl<0)?'S':'m'}" style="font-weight:700">${(window.CS_STATS&&CS_STATS[w.a])?esc(sgn$(CS_STATS[w.a].totalPnl)):'<span class="m">-</span>'}</td>
       <td class="${live.length?'':'tw0'}">${tw}</td></tr>`;
-    return op?row+`<tr class="wx"><td colspan="4">${P.length?`<div class="tbx">${subTable(P)}</div>`:'<div class="none">열린 포지션 없음</div>'}</td></tr>`:row;
+    return op?row+`<tr class="wx"><td colspan="7">${P.length?`<div class="tbx">${subTable(P)}</div>`:'<div class="none">열린 포지션 없음</div>'}</td></tr>`:row;
   }).join('');
 }
 function renderWList(){
@@ -919,6 +923,7 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
   const r=await fetch('copy-shadow.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error(r.status);
   const d=await r.json(), s=d.snapshot||d, t=s.total||{};
+  window.CS_STATS={};(s.wallets||[]).forEach(w=>{CS_STATS[w.address]={winRate:w.winRate,totalPnl:w.totalPnl??((w.realizedPnl||0)+(w.unrealizedPnl||0))}});if(window.renderBoard)renderBoard();
   document.querySelector('#csUpd').textContent='갱신 '+new Date(s.updatedAt).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
   document.querySelector('#csTotal').innerHTML=
    kpi('전체 자산',fmt$(t.equity),'','시작 '+fmt$(t.initialEquity),true)+

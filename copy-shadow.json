@@ -561,6 +561,39 @@
    "slippage_rate": 0.0002,
    "judgment_min_closed": 50,
    "started_note": "baseline positions excluded; discovery-time mid execution"
+  },
+  "shortShadow": {
+   "startedAt": "2026-12-22 08:32:48 KST",
+   "updatedAt": "2026-12-22 10:44:43 KST",
+   "total": {
+    "equity": 40000.0,
+    "initialEquity": 40000.0,
+    "unitNotional": 1000.0,
+    "returnPct": 0.0,
+    "realizedPnl": 0.0,
+    "fees": 0.0,
+    "funding": 0.0,
+    "unrealizedPnl": 0.0,
+    "totalPnl": 0,
+    "winRate": null,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "openCount": 0,
+    "openHip3Count": 0,
+    "maxDrawdownPct": 0.0
+   },
+   "judgment": {
+    "closed": 0,
+    "minClosed": 50,
+    "perTradePct": null,
+    "firstHalfPct": null,
+    "secondHalfPct": null,
+    "exTop3Pct": null,
+    "ready": false,
+    "pass": false
+   },
+   "positions": []
   }
  }
 }

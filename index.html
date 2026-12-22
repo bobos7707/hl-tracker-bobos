@@ -400,6 +400,7 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
       <div class="proglab"><span>판정 진행도</span><b id="csProg">청산 0 / 50건</b><span id="csWL" style="color:var(--mute)"></span></div>
       <div class="bar"><div id="csBar"></div></div>
     </div>
+    <div id="csShort"></div>
     <h3>보유 포지션</h3>
     <div id="csPos" class="posgrid"></div>
     <h3>지갑별</h3>
@@ -947,6 +948,20 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
   document.querySelector('#csBar').style.width=Math.min(100,(t.closedCount||0)/need*100)+'%';
   document.querySelector('#csProg').textContent='청산 '+(t.closedCount||0)+' / '+need+'건';
   document.querySelector('#csWL').textContent='승 '+(t.wins||0)+' · 패 '+(t.losses||0);
+  const sh=s.shortShadow, st=(sh&&sh.total)||{}, sj=(sh&&sh.judgment)||{};
+  document.querySelector('#csShort').innerHTML=sh?
+   '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;margin:12px 0">'
+   +'<b>숏만 고정 단위</b><span style="color:var(--mute);font-size:12px">에피소드당 '+fmt$(st.unitNotional||1000)+' · 숏 진입만</span>'
+   +'<span>자산 <b>'+fmt$(st.equity)+'</b></span>'
+   +'<span class="'+cls(st.returnPct)+'">'+pct(st.returnPct)+'</span>'
+   +'<span>실현 <span class="'+cls(st.realizedPnl)+'">'+fmt$(st.realizedPnl)+'</span></span>'
+   +'<span>미실현 <span class="'+cls(st.unrealizedPnl)+'">'+fmt$(st.unrealizedPnl)+'</span></span>'
+   +'<span>청산 '+(st.closedCount||0)+' / '+(sj.minClosed||50)+'건</span>'
+   +'<span>승률 '+(st.winRate!=null?Number(st.winRate).toFixed(1)+'%':'-')+'</span>'
+   +'<span>보유 '+(st.openCount||0)+'건</span>'
+   +'<span style="color:var(--mute);font-size:12px">판정 건당 양수·앞/뒤 플러스·상위3 제외 플러스 · 현재 건당 '+(sj.perTradePct!=null?pct(sj.perTradePct):'-')+'</span>'
+   +((sh.positions||[]).length?'<span style="flex-basis:100%;font-size:13px">'+sh.positions.map(x=>esc(x.coin)+' 숏 · '+esc(x.walletName)+' · 미실현 <span class="'+cls(x.unrealizedPnl)+'">'+fmt$(x.unrealizedPnl)+'</span>').join(' &nbsp;|&nbsp; ')+'</span>':'')
+   +'</div>':'';
   const pos=s.positions||[];
   document.querySelector('#csPos').innerHTML=pos.length?pos.map(x=>{
    const short=x.side==='short';

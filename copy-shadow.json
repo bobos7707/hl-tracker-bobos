@@ -572,6 +572,52 @@
    "slippage_rate": 0.0002,
    "judgment_min_closed": 50,
    "started_note": "baseline positions excluded; discovery-time mid execution"
+  },
+  "shortShadow": {
+   "startedAt": "2026-12-22 08:32:48 KST",
+   "updatedAt": "2026-12-22 11:30:16 KST",
+   "total": {
+    "equity": 39999.37,
+    "initialEquity": 40000.0,
+    "unitNotional": 1000.0,
+    "returnPct": -0.002,
+    "realizedPnl": 0.0,
+    "fees": 0.45,
+    "funding": 0.01,
+    "unrealizedPnl": -0.19,
+    "totalPnl": -0.19,
+    "winRate": null,
+    "closedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "openCount": 1,
+    "openHip3Count": 1,
+    "maxDrawdownPct": 0.002
+   },
+   "judgment": {
+    "closed": 0,
+    "minClosed": 50,
+    "perTradePct": null,
+    "firstHalfPct": null,
+    "secondHalfPct": null,
+    "exTop3Pct": null,
+    "ready": false,
+    "pass": false
+   },
+   "positions": [
+    {
+     "walletName": "바스켓 + ETH 페어",
+     "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
+     "coin": "xyz:TLT",
+     "side": "short",
+     "qty": -12.49554846086082,
+     "avgEntry": 80.0124943,
+     "mark": 80.0275,
+     "hip3": true,
+     "unrealizedPnl": -0.19,
+     "notionalAtEntry": 1000.0
+    }
+   ]
   }
  }
 }

@@ -1,16 +1,16 @@
 {
  "snapshot": {
   "startedAt": 1797729936000,
-  "updatedAt": 1797908785000,
+  "updatedAt": 1797908976000,
   "total": {
-   "equity": 182622.93,
+   "equity": 182597.78,
    "initialEquity": 180000.0,
-   "returnPct": 1.457,
+   "returnPct": 1.443,
    "realizedPnl": 2660.34,
-   "fees": 160.42,
-   "funding": -6.52,
-   "unrealizedPnl": 129.53,
-   "totalPnl": 2789.87,
+   "fees": 160.43,
+   "funding": -6.55,
+   "unrealizedPnl": 104.41,
+   "totalPnl": 2764.75,
    "winRate": 42.9,
    "closedCount": 14,
    "wins": 6,
@@ -22,8 +22,8 @@
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": 10273.06,
-    "returnPct": 2.731,
+    "equity": 10265.5,
+    "returnPct": 2.655,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -32,14 +32,14 @@
     "closedTrades": [],
     "maxDrawdownPct": 6.288,
     "openCount": 1,
-    "unrealizedPnl": 281.54,
-    "totalPnl": 281.54
+    "unrealizedPnl": 274.01,
+    "totalPnl": 274.01
    },
    {
     "name": "바스켓 + ETH 페어",
     "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
-    "equity": 10013.66,
-    "returnPct": 0.137,
+    "equity": 10006.83,
+    "returnPct": 0.068,
     "realizedPnl": 84.53,
     "closedCount": 2,
     "wins": 2,
@@ -63,14 +63,14 @@
     ],
     "maxDrawdownPct": 1.064,
     "openCount": 4,
-    "unrealizedPnl": -58.02,
-    "totalPnl": 26.51
+    "unrealizedPnl": -64.86,
+    "totalPnl": 19.67
    },
    {
     "name": "VVV 신호",
     "address": "0x874226b22939904f436ff0434e1fd0ab257c8427",
-    "equity": 10075.78,
-    "returnPct": 0.758,
+    "equity": 10064.27,
+    "returnPct": 0.643,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -79,8 +79,8 @@
     "closedTrades": [],
     "maxDrawdownPct": 0.842,
     "openCount": 1,
-    "unrealizedPnl": 77.75,
-    "totalPnl": 77.75
+    "unrealizedPnl": 66.24,
+    "totalPnl": 66.24
    },
    {
     "name": "1티어 B, 알트 바스켓",
@@ -101,8 +101,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 11650.13,
-    "returnPct": 16.501,
+    "equity": 11648.02,
+    "returnPct": 16.48,
     "realizedPnl": 2081.39,
     "closedCount": 1,
     "wins": 1,
@@ -119,14 +119,14 @@
     ],
     "maxDrawdownPct": 6.227,
     "openCount": 1,
-    "unrealizedPnl": -382.72,
-    "totalPnl": 1698.67
+    "unrealizedPnl": -384.81,
+    "totalPnl": 1696.58
    },
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 9768.19,
-    "returnPct": -2.318,
+    "equity": 9767.61,
+    "returnPct": -2.324,
     "realizedPnl": -203.65,
     "closedCount": 8,
     "wins": 1,
@@ -192,8 +192,8 @@
     ],
     "maxDrawdownPct": 3.725,
     "openCount": 3,
-    "unrealizedPnl": 39.99,
-    "totalPnl": -163.66
+    "unrealizedPnl": 39.42,
+    "totalPnl": -164.23
    },
    {
     "name": "ZEC 신호",
@@ -240,8 +240,8 @@
     "closedTrades": [],
     "maxDrawdownPct": 0.103,
     "openCount": 1,
-    "unrealizedPnl": -3.8,
-    "totalPnl": -3.8
+    "unrealizedPnl": -3.81,
+    "totalPnl": -3.81
    },
    {
     "name": "3차 ZEC·HYPE 롱",
@@ -262,8 +262,8 @@
    {
     "name": "3차 알트 롱",
     "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
-    "equity": 9998.21,
-    "returnPct": -0.018,
+    "equity": 9998.07,
+    "returnPct": -0.019,
     "realizedPnl": 0.2,
     "closedCount": 0,
     "wins": 0,
@@ -272,8 +272,8 @@
     "closedTrades": [],
     "maxDrawdownPct": 0.04,
     "openCount": 1,
-    "unrealizedPnl": -1.74,
-    "totalPnl": -1.54
+    "unrealizedPnl": -1.88,
+    "totalPnl": -1.68
    },
    {
     "name": "3차 알트 펌핑 선행",
@@ -374,8 +374,8 @@
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 10847.94,
-    "returnPct": 8.479,
+    "equity": 10851.52,
+    "returnPct": 8.515,
     "realizedPnl": 697.88,
     "closedCount": 3,
     "wins": 2,
@@ -406,8 +406,8 @@
     ],
     "maxDrawdownPct": 1.526,
     "openCount": 2,
-    "unrealizedPnl": 176.53,
-    "totalPnl": 874.41
+    "unrealizedPnl": 180.11,
+    "totalPnl": 877.99
    }
   ],
   "positions": [
@@ -418,8 +418,8 @@
     "qty": -57.95615555986004,
     "avgEntry": 151.66281359721154,
     "hip3": true,
-    "mark": 146.805,
-    "unrealizedPnl": 281.54,
+    "mark": 146.935,
+    "unrealizedPnl": 274.01,
     "side": "short"
    },
    {
@@ -429,8 +429,8 @@
     "qty": 10.006558910344243,
     "avgEntry": 146.994393,
     "hip3": true,
-    "mark": 146.805,
-    "unrealizedPnl": -1.9,
+    "mark": 146.935,
+    "unrealizedPnl": -0.59,
     "side": "long"
    },
    {
@@ -440,8 +440,8 @@
     "qty": -14.897870701938032,
     "avgEntry": 47.06536207442006,
     "hip3": true,
-    "mark": 47.209,
-    "unrealizedPnl": -2.14,
+    "mark": 47.181,
+    "unrealizedPnl": -1.72,
     "side": "short"
    },
    {
@@ -451,8 +451,8 @@
     "qty": 71.34632421318118,
     "avgEntry": 127.96207277747914,
     "hip3": true,
-    "mark": 127.225,
-    "unrealizedPnl": -52.59,
+    "mark": 127.105,
+    "unrealizedPnl": -61.15,
     "side": "long"
    },
    {
@@ -473,8 +473,8 @@
     "qty": 6.6133745273554725,
     "avgEntry": 611.66894272668,
     "hip3": false,
-    "mark": 623.425,
-    "unrealizedPnl": 77.75,
+    "mark": 621.685,
+    "unrealizedPnl": 66.24,
     "side": "long"
    },
    {
@@ -484,8 +484,8 @@
     "qty": -32.17132582807465,
     "avgEntry": 385.21379773790915,
     "hip3": true,
-    "mark": 397.11,
-    "unrealizedPnl": -382.72,
+    "mark": 397.175,
+    "unrealizedPnl": -384.81,
     "side": "short"
    },
    {
@@ -495,19 +495,19 @@
     "qty": 156238.8977446904,
     "avgEntry": 0.007602520199999999,
     "hip3": false,
-    "mark": 0.007528,
-    "unrealizedPnl": -11.64,
+    "mark": 0.007538,
+    "unrealizedPnl": -10.08,
     "side": "long"
    },
    {
     "walletName": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
     "coin": "xyz:CL",
-    "qty": 38.113723950144795,
-    "avgEntry": 81.61098835959616,
+    "qty": 38.330557500398115,
+    "avgEntry": 81.61025374070663,
     "hip3": true,
-    "mark": 81.481,
-    "unrealizedPnl": -4.95,
+    "mark": 81.484,
+    "unrealizedPnl": -4.84,
     "side": "long"
    },
    {
@@ -517,8 +517,8 @@
     "qty": 80.28792759386819,
     "avgEntry": 46.50424823084208,
     "hip3": true,
-    "mark": 47.209,
-    "unrealizedPnl": 56.58,
+    "mark": 47.181,
+    "unrealizedPnl": 54.33,
     "side": "long"
    },
    {
@@ -528,8 +528,8 @@
     "qty": 593.9949173102505,
     "avgEntry": 0.17955590400000002,
     "hip3": false,
-    "mark": 0.17316,
-    "unrealizedPnl": -3.8,
+    "mark": 0.17315,
+    "unrealizedPnl": -3.81,
     "side": "long"
    },
    {
@@ -539,8 +539,8 @@
     "qty": 942.8381738642906,
     "avgEntry": 0.123999795,
     "hip3": false,
-    "mark": 0.122155,
-    "unrealizedPnl": -1.74,
+    "mark": 0.122005,
+    "unrealizedPnl": -1.88,
     "side": "long"
    },
    {
@@ -550,8 +550,8 @@
     "qty": 25.460123457197444,
     "avgEntry": 139.54957100000001,
     "hip3": true,
-    "mark": 146.805,
-    "unrealizedPnl": 184.72,
+    "mark": 146.935,
+    "unrealizedPnl": 188.03,
     "side": "long"
    },
    {
@@ -561,8 +561,8 @@
     "qty": -0.5215364845076579,
     "avgEntry": 7336.547335176828,
     "hip3": true,
-    "mark": 7352.25,
-    "unrealizedPnl": -8.19,
+    "mark": 7351.75,
+    "unrealizedPnl": -7.93,
     "side": "short"
    }
   ],
@@ -575,7 +575,7 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-22 08:32:48 KST",
-   "updatedAt": "2026-12-22 12:06:31 KST",
+   "updatedAt": "2026-12-22 12:09:43 KST",
    "total": {
     "equity": 39999.45,
     "initialEquity": 40000.0,

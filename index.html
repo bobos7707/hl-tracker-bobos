@@ -942,7 +942,10 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
    kpi('실현손익',fmt$(t.realizedPnl),cls(t.realizedPnl))+
    kpi('미실현 합산',fmt$(t.unrealizedPnl),cls(t.unrealizedPnl))+
    kpi('총 PnL',fmt$(t.totalPnl??((t.realizedPnl||0)+(t.unrealizedPnl||0))),cls(t.totalPnl??((t.realizedPnl||0)+(t.unrealizedPnl||0))))+
-   kpi('상위 3건 제외',cl.length>3?fmt$(ex3):'-',cls(ex3),'청산 '+Math.max(0,cl.length-3)+'건 합계')+
+   (t.closedNetAdj!=null?kpi('청산 순이익(비율 보정)',fmt$(t.closedNetAdj),cls(t.closedNetAdj),'보정 전 '+fmt$(cl.reduce((a,b)=>a+b,0)))+
+    kpi('상위 3건 제외(보정)',t.exTop3Adj!=null?fmt$(t.exTop3Adj):'-',cls(t.exTop3Adj),'보정 전 '+fmt$(ex3))+
+    kpi('미실현(비율 보정)',fmt$(t.unrealizedAdj),cls(t.unrealizedAdj))
+   :kpi('상위 3건 제외',cl.length>3?fmt$(ex3):'-',cls(ex3),'청산 '+Math.max(0,cl.length-3)+'건 합계'))+
    kpi('승률',(t.winRate!=null?Number(t.winRate).toFixed(1)+'%':(t.closedCount?((t.wins||0)/t.closedCount*100).toFixed(1)+'%':'-')),'','승 '+(t.wins||0)+' · 패 '+(t.losses||0))+
    kpi('보유',(t.openCount||0)+'건','','HIP-3 '+(t.openHip3Count||0)+'건')+
    kpi('수수료',fmt$(t.fees))+
@@ -951,7 +954,7 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
   document.querySelector('#csBar').style.width=Math.min(100,(t.closedCount||0)/need*100)+'%';
   document.querySelector('#csProg').textContent='청산 '+(t.closedCount||0)+' / '+need+'건';
   document.querySelector('#csWL').textContent='승 '+(t.wins||0)+' · 패 '+(t.losses||0);
-  document.querySelector('#csRule').textContent=String((s.settings||{}).started_note||'').includes('rule v2')?'2026-12-23부터 규칙 변경: 청산 후 재진입도 복사, 계좌가 비어 있던 지갑은 비율 재계산, HIP-3 거래소 para·io 추가. 그 전 기록은 그대로 두어 재진입 손실 약 $780(HYPE)이 빠져 있습니다.':'';
+  document.querySelector('#csRule').textContent=String((s.settings||{}).started_note||'').includes('rule v2')?'2026-12-23부터 규칙 변경: 청산 후 재진입도 복사, 계좌가 비어 있던 지갑은 비율 재계산, HIP-3 거래소 para·io 추가. 그 전 기록은 그대로 두어 재진입 손실 약 $780(HYPE)이 빠져 있습니다.'+(String(s.settings.started_note).includes('rule v3')?' 같은 날 저녁부터는 복사 비율을 전체 계좌값으로 계산합니다. 그 전에는 통합 계좌의 현물 잔고를 빼고 계산해 대부분의 지갑을 너무 크게 따라 샀습니다. 전체 자산·수익률·실현·미실현·총 PnL·낙폭에는 부풀려진 기록이 남아 있으니 "비율 보정" 숫자로 보세요. 이미 열린 포지션은 닫힐 때까지 옛 비율입니다.':''):'';
   const sh=s.shortShadow, st=(sh&&sh.total)||{}, sj=(sh&&sh.judgment)||{};
   document.querySelector('#csShort').innerHTML=sh?
    '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;margin:12px 0">'

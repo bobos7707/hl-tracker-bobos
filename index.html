@@ -278,7 +278,7 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
       </div>
       <div class="scroll">
         <table class="t wtab">
-          <thead><tr><th scope="col" style="width:19%">지갑</th><th scope="col" style="width:13%">롱 / 숏</th><th scope="col">주요 포지션 (미실현)</th><th scope="col" class="r" style="width:10%">미실현 합산</th><th scope="col" class="r" style="width:9%">승률<span style="font-weight:400"> (섀도우)</span></th><th scope="col" class="r" style="width:10%">총 PnL<span style="font-weight:400"> (섀도우)</span></th><th scope="col" style="width:11%">진행 TWAP</th></tr></thead>
+          <thead><tr><th scope="col" style="width:19%">지갑</th><th scope="col" style="width:13%">롱 / 숏</th><th scope="col">주요 포지션 (미실현)</th><th scope="col" class="r" style="width:10%">미실현 합산</th><th scope="col" class="r" style="width:9%">승률<span style="font-weight:400"> (섀도우)</span></th><th scope="col" class="r" style="width:10%">총 PnL<span style="font-weight:400"> (섀도우 보정)</span></th><th scope="col" style="width:11%">진행 TWAP</th></tr></thead>
           <tbody id="board"></tbody>
         </table>
       </div>
@@ -325,6 +325,9 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
     .cs .kpi .lab{font-size:13px;color:var(--mute);margin-bottom:4px}
     .cs .kpi .val{font-size:20px;font-weight:700;line-height:1.15;white-space:nowrap}
     .cs .kpi.hero .val{font-size:24px}
+    .cs .kpi.big{grid-column:span 2}
+    .cs .kpi.big .val{font-size:44px;font-weight:800}
+    .cs .rawline{grid-column:1/-1;color:var(--mute);font-size:12px;line-height:1.5}
     .cs .kpi .sub{font-size:13px;color:var(--mute);margin-top:2px}
     .cs .pos{color:var(--long)}.cs .neg{color:var(--short)}
     .cs .progwrap{margin:18px 0 6px}
@@ -349,7 +352,7 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
     .cs th{color:var(--mute);font-size:13px;font-weight:600}
     .cs td.r,.cs th.r{text-align:right}
     .cs .tscroll{overflow-x:auto}
-    @media (max-width:700px){.cs{padding:16px 14px}.cs .ph h2{font-size:21px}.cs .kpi .val{font-size:18px}.cs .kpi.hero .val{font-size:21px}.cs .kpis{grid-template-columns:repeat(2,1fr)}.cs .posgrid{grid-template-columns:1fr}}
+    @media (max-width:700px){.cs{padding:16px 14px}.cs .ph h2{font-size:21px}.cs .kpi .val{font-size:18px}.cs .kpi.hero .val{font-size:21px}.cs .kpi.big .val{font-size:38px}.cs .kpis{grid-template-columns:repeat(2,1fr)}.cs .posgrid{grid-template-columns:1fr}}
 
     .cs .tabs{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
     .cs .tab{background:transparent;border:1px solid transparent;color:var(--mute);font-size:16px;font-weight:700;padding:8px 16px;border-radius:10px;cursor:pointer}
@@ -406,11 +409,11 @@ select{font:inherit;font-size:12px;color:var(--ink);background:var(--p2);border:
     <h3>보유 포지션</h3>
     <div id="csPos" class="posgrid"></div>
     <h3>지갑별</h3>
-    <div class="tscroll"><table><thead><tr><th>지갑</th><th class="r">자산</th><th class="r">수익률</th><th class="r">실현손익</th><th class="r">청산</th><th class="r">승/패</th><th class="r">승률</th><th class="r">미실현</th><th class="r">총 PnL</th><th class="r">보유</th></tr></thead><tbody id="csWallets"></tbody></table></div>
+    <div class="tscroll"><table><thead><tr><th>지갑</th><th class="r">수익률(보정)</th><th class="r">총손익(보정)</th><th class="r">청산 손익(보정)</th><th class="r">미실현(보정)</th><th class="r">청산</th><th class="r">승/패</th><th class="r">승률</th><th class="r">보유</th><th class="r" style="font-weight:400">보정 전 수익률</th></tr></thead><tbody id="csWallets"></tbody></table></div>
     </div>
     <div id="csPanePerf" style="display:none">
       <div class="sortrow"><span style="color:var(--mute);font-size:13px" id="csWalletCnt"></span><span style="flex:1"></span>
-        <button class="sortbtn on" data-sort="pnl">누적 PnL순</button>
+        <button class="sortbtn on" data-sort="pnl">누적 PnL순(보정)</button>
         <button class="sortbtn" data-sort="wr">승률순</button>
         <button class="sortbtn" data-sort="closed">청산순</button>
       </div>
@@ -929,34 +932,35 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
  const pct=v=>(v>0?'+':'')+Number(v||0).toFixed(2)+'%';
  const cls=v=>v>0?'pos':v<0?'neg':'';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const kpi=(lab,val,c='',sub='',hero=false)=>'<div class="kpi'+(hero?' hero':'')+'"><div class="lab">'+lab+'</div><div class="val '+c+'">'+val+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>';
+ const kpi=(lab,val,c='',sub='',hero=false)=>'<div class="kpi'+(hero?' '+hero:'')+'"><div class="lab">'+lab+'</div><div class="val '+c+'">'+val+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>';
  try{
   const r=await fetch('copy-shadow.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error(r.status);
   const d=await r.json(), s=d.snapshot||d, t=s.total||{};
-  window.CS_STATS={};(s.wallets||[]).forEach(w=>{CS_STATS[w.address]={winRate:w.winRate,totalPnl:w.totalPnl??((w.realizedPnl||0)+(w.unrealizedPnl||0))}});if(window.renderBoard)renderBoard();
+  window.CS_STATS={};(s.wallets||[]).forEach(w=>{CS_STATS[w.address]={winRate:w.winRate,totalPnl:w.totalAdj??w.totalPnl??((w.realizedPnl||0)+(w.unrealizedPnl||0))}});if(window.renderBoard)renderBoard();
   document.querySelector('#csUpd').textContent='갱신 '+new Date(s.updatedAt).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
-  const cl=(s.wallets||[]).flatMap(w=>(w.closedTrades||[]).map(x=>Number(x.pnl)||0)).sort((a,b)=>b-a), ex3=cl.slice(3).reduce((a,b)=>a+b,0);
+  const cl=(s.wallets||[]).flatMap(w=>(w.closedTrades||[]).map(x=>Number(x.pnl)||0));
+  const rawTot=t.totalPnl??((t.realizedPnl||0)+(t.unrealizedPnl||0));
+  const winKpi=kpi('승률',(t.winRate!=null?Number(t.winRate).toFixed(1)+'%':(t.closedCount?((t.wins||0)/t.closedCount*100).toFixed(1)+'%':'-')),'','승 '+(t.wins||0)+' · 패 '+(t.losses||0));
+  const openKpi=kpi('보유',(t.openCount||0)+'건','','HIP-3 '+(t.openHip3Count||0)+'건');
   document.querySelector('#csTotal').innerHTML=
-   kpi('전체 자산',fmt$(t.equity),'','시작 '+fmt$(t.initialEquity),true)+
-   kpi('수익률',pct(t.returnPct),cls(t.returnPct),'',true)+
-   kpi('실현손익',fmt$(t.realizedPnl),cls(t.realizedPnl))+
-   kpi('미실현 합산',fmt$(t.unrealizedPnl),cls(t.unrealizedPnl))+
-   kpi('총 PnL',fmt$(t.totalPnl??((t.realizedPnl||0)+(t.unrealizedPnl||0))),cls(t.totalPnl??((t.realizedPnl||0)+(t.unrealizedPnl||0))))+
-   (t.closedNetAdj!=null?kpi('청산 순이익(비율 보정)',fmt$(t.closedNetAdj),cls(t.closedNetAdj),'보정 전 '+fmt$(cl.reduce((a,b)=>a+b,0)))+
-    kpi('상위 3건 제외(보정)',t.exTop3Adj!=null?fmt$(t.exTop3Adj):'-',cls(t.exTop3Adj),'보정 전 '+fmt$(ex3))+
-    kpi('미실현(비율 보정)',fmt$(t.unrealizedAdj),cls(t.unrealizedAdj))
-   :kpi('상위 3건 제외',cl.length>3?fmt$(ex3):'-',cls(ex3),'청산 '+Math.max(0,cl.length-3)+'건 합계'))+
-   kpi('승률',(t.winRate!=null?Number(t.winRate).toFixed(1)+'%':(t.closedCount?((t.wins||0)/t.closedCount*100).toFixed(1)+'%':'-')),'','승 '+(t.wins||0)+' · 패 '+(t.losses||0))+
-   kpi('보유',(t.openCount||0)+'건','','HIP-3 '+(t.openHip3Count||0)+'건')+
-   kpi('수수료',fmt$(t.fees))+
-   kpi('펀딩',fmt$(t.funding),cls(t.funding));
+   (t.returnAdjPct!=null?
+    kpi('수익률 (비율 보정)',pct(t.returnAdjPct),cls(t.returnAdjPct),'가상 자본 '+fmt$(t.initialEquity)+' 기준','hero big')+
+    kpi('총손익 (비율 보정)',fmt$(t.totalAdj),cls(t.totalAdj),'청산 + 보유 중','hero')+
+    kpi('청산 순이익 (보정)',fmt$(t.closedNetAdj),cls(t.closedNetAdj),'청산 '+(t.closedCount||0)+'건, 비용 후')+
+    kpi('상위 3건 제외 (보정)',t.exTop3Adj!=null?fmt$(t.exTop3Adj):'-',cls(t.exTop3Adj),'청산 '+Math.max(0,cl.length-3)+'건 합계')+
+    kpi('미실현 (보정)',fmt$(t.unrealizedAdj),cls(t.unrealizedAdj),'보유분 실현·비용 '+fmt$(t.openRealizedAdj))+
+    winKpi+openKpi+
+    '<div class="rawline">보정 전 (너무 크게 따라 산 옛 기록 포함): 수익률 '+pct(t.returnPct)+' · 전체 자산 '+fmt$(t.equity)+' · 실현 '+fmt$(t.realizedPnl)+' · 미실현 '+fmt$(t.unrealizedPnl)+' · 총 PnL '+fmt$(rawTot)+' · 수수료 '+fmt$(t.fees)+' · 펀딩 '+fmt$(t.funding)+'</div>'
+   :kpi('전체 자산 (보정 전)',fmt$(t.equity),'','시작 '+fmt$(t.initialEquity))+
+    kpi('수익률 (보정 전)',pct(t.returnPct),cls(t.returnPct))+
+    kpi('총 PnL (보정 전)',fmt$(rawTot),cls(rawTot))+winKpi+openKpi);
   const need=(s.settings&&s.settings.judgment_min_closed)||50;
   document.querySelector('#csBar').style.width=Math.min(100,(t.closedCount||0)/need*100)+'%';
   document.querySelector('#csProg').textContent='청산 '+(t.closedCount||0)+' / '+need+'건';
   document.querySelector('#csWL').textContent='승 '+(t.wins||0)+' · 패 '+(t.losses||0); const J=t.judgment;
   document.querySelector('#csJudge').innerHTML=J?'<div style="color:var(--mute);font-size:12px">판정(비율 보정 금액): 순이익·앞 절반·뒤 절반이 모두 플러스면 합격</div>'+[['상위 3건 포함',J.with_top3],['상위 3건 제외',J.without_top3]].map(([n,v])=>'<div>'+n+' <b class="'+(v.meets_now?'pos':'neg')+'">'+({pass:'합격',fail:'불합격',collecting:'수집 중 (지금이면 '+(v.meets_now?'합격':'불합격')+')'}[v.status])+'</b> · 순이익 <b class="'+cls(v.net)+'">'+fmt$(v.net)+'</b> · 앞 <b class="'+cls(v.first_half)+'">'+fmt$(v.first_half)+'</b> · 뒤 <b class="'+cls(v.second_half)+'">'+fmt$(v.second_half)+'</b></div>').join(''):'';
-  document.querySelector('#csRule').textContent=String((s.settings||{}).started_note||'').includes('rule v2')?'2026-12-23부터 규칙 변경: 청산 후 재진입도 복사, 계좌가 비어 있던 지갑은 비율 재계산, HIP-3 거래소 para·io 추가. 그 전 기록은 그대로 두어 재진입 손실 약 $780(HYPE)이 빠져 있습니다.'+(String(s.settings.started_note).includes('rule v3')?' 같은 날 저녁부터는 복사 비율을 전체 계좌값으로 계산합니다. 그 전에는 통합 계좌의 현물 잔고를 빼고 계산해 대부분의 지갑을 너무 크게 따라 샀습니다. 전체 자산·수익률·실현·미실현·총 PnL·낙폭에는 부풀려진 기록이 남아 있으니 "비율 보정" 숫자로 보세요. 이미 열린 포지션은 닫힐 때까지 옛 비율입니다. 청산 50건 판정도 보정 금액으로 합니다.':''):'';
+  document.querySelector('#csRule').textContent=String((s.settings||{}).started_note||'').includes('rule v2')?'2026-12-23부터 규칙 변경: 청산 후 재진입도 복사, 계좌가 비어 있던 지갑은 비율 재계산, HIP-3 거래소 para·io 추가. 그 전 기록은 그대로 두어 재진입 손실 약 $780(HYPE)이 빠져 있습니다.'+(String(s.settings.started_note).includes('rule v3')?' 같은 날 저녁부터는 복사 비율을 전체 계좌값으로 계산합니다. 그 전에는 통합 계좌의 현물 잔고를 빼고 계산해 대부분의 지갑을 너무 크게 따라 샀습니다. 큰 숫자는 모두 지금 비율로 환산한 "보정" 값이고, 부풀려진 옛 숫자는 "보정 전"으로 작게 남겨 두었습니다. 최대낙폭은 보정하지 못한 옛 값입니다. 이미 열린 포지션은 닫힐 때까지 옛 비율입니다. 청산 50건 판정도 보정 금액으로 합니다.':''):'';
   const sh=s.shortShadow, st=(sh&&sh.total)||{}, sj=(sh&&sh.judgment)||{};
   document.querySelector('#csShort').innerHTML=sh?
    '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;margin:12px 0">'
@@ -981,11 +985,13 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
   }).join(''):'<div class="none2">보유 없음</div>';
   const wr=w=>w.winRate!=null?Number(w.winRate).toFixed(1)+'%':(w.closedCount?((w.wins||0)/w.closedCount*100).toFixed(1)+'%':'-');
   const dt=ms=>ms?new Date(ms).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'-';
+  const pa=c=>Number(c.pnlAdj??c.pnl??0), wAdj=w=>w.closedNetAdj??w.realizedPnl??0;
+  const adjTd=(v,f,st='')=>'<td class="r '+cls(v)+'"'+(st?' style="'+st+'"':'')+'>'+(v!=null?f(v):'-')+'</td>';
   document.querySelector('#csWallets').innerHTML=(s.wallets||[]).map((w,i)=>{
    const ct=w.closedTrades||[];let cum=0;
-   const rows=ct.map(c=>{cum+=Number(c.pnl||0);return '<tr><td>'+esc(c.coin)+(c.hip3?' (HIP-3)':'')+'</td><td class="r '+cls(c.pnl)+'">'+fmt$(c.pnl)+'</td><td class="r '+cls(cum)+'">'+fmt$(cum)+'</td><td class="r">'+dt(c.openedAt)+' → '+dt(c.closedAt)+'</td></tr>'}).join('');
-   const det='<tr id="csdet'+i+'" style="display:none"><td colspan="10"><b>'+esc(w.name)+'</b> · 승률 '+wr(w)+' · 누적 실현손익 <span class="'+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</span> · 청산 '+(w.closedCount||0)+'건 ('+(w.wins||0)+'승 '+(w.losses||0)+'패)'+(ct.length?'<table style="width:100%;margin-top:6px"><thead><tr><th>코인</th><th class="r">PnL</th><th class="r">누적</th><th class="r">진입 → 청산</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div style="margin-top:6px;opacity:.7">청산 거래 없음</div>')+'</td></tr>';
-   return '<tr style="cursor:pointer" data-det="'+i+'"><td>'+esc(w.name)+'</td><td class="r">'+fmt$(w.equity)+'</td><td class="r '+cls(w.returnPct)+'">'+pct(w.returnPct)+'</td><td class="r '+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</td><td class="r">'+(w.closedCount||0)+'</td><td class="r">'+(w.wins||0)+'/'+(w.losses||0)+'</td><td class="r">'+wr(w)+'</td><td class="r">'+(w.openCount||0)+'</td></tr>'+det;
+   const rows=ct.map(c=>{cum+=pa(c);return '<tr><td>'+esc(c.coin)+(c.hip3?' (HIP-3)':'')+'</td><td class="r '+cls(pa(c))+'">'+fmt$(pa(c))+'</td><td class="r '+cls(cum)+'">'+fmt$(cum)+'</td><td class="r">'+dt(c.openedAt)+' → '+dt(c.closedAt)+'</td></tr>'}).join('');
+   const det='<tr id="csdet'+i+'" style="display:none"><td colspan="10"><b>'+esc(w.name)+'</b> · 승률 '+wr(w)+' · 청산 손익(보정) <span class="'+cls(wAdj(w))+'">'+fmt$(wAdj(w))+'</span> · 청산 '+(w.closedCount||0)+'건 ('+(w.wins||0)+'승 '+(w.losses||0)+'패)'+(ct.length?'<table style="width:100%;margin-top:6px"><thead><tr><th>코인</th><th class="r">PnL(보정)</th><th class="r">누적</th><th class="r">진입 → 청산</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div style="margin-top:6px;opacity:.7">청산 거래 없음</div>')+'</td></tr>';
+   return '<tr style="cursor:pointer" data-det="'+i+'"><td>'+esc(w.name)+'</td>'+adjTd(w.returnAdjPct,pct,'font-weight:800')+adjTd(w.totalAdj,fmt$)+adjTd(w.closedNetAdj,fmt$)+adjTd(w.unrealizedAdj,fmt$)+'<td class="r">'+(w.closedCount||0)+'</td><td class="r">'+(w.wins||0)+'/'+(w.losses||0)+'</td><td class="r">'+wr(w)+'</td><td class="r">'+(w.openCount||0)+'</td><td class="r" style="color:var(--mute);font-size:12px">'+pct(w.returnPct)+'</td></tr>'+det;
   }).join('');
   document.querySelectorAll('#csWallets tr[data-det]').forEach(tr=>tr.onclick=()=>{const e=document.getElementById('csdet'+tr.dataset.det);e.style.display=e.style.display==='none'?'':'none';});
 
@@ -994,11 +1000,11 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
   document.querySelector('#csPerfCnt').textContent=wallets.length;
   document.querySelector('#csWalletCnt').textContent='지갑 '+wallets.length+'개';
   let sortKey='pnl', selAddr=null;
-  const sorted=()=>wallets.slice().sort((a,b)=> sortKey==='wr' ? ((b.winRate??-1)-(a.winRate??-1)) : sortKey==='closed' ? ((b.closedCount||0)-(a.closedCount||0)) : ((b.realizedPnl||0)-(a.realizedPnl||0)));
+  const sorted=()=>wallets.slice().sort((a,b)=> sortKey==='wr' ? ((b.winRate??-1)-(a.winRate??-1)) : sortKey==='closed' ? ((b.closedCount||0)-(a.closedCount||0)) : (wAdj(b)-wAdj(a)));
   const shortAddr=a=>a?a.slice(0,6)+'…'+a.slice(-4):'';
   function chart(ct){
     if(!ct.length) return '<div class="none2">청산 거래가 쌓이면 누적 PnL 추이가 그려져요</div>';
-    let cum=0; const pts=ct.map(c=>{cum+=Number(c.pnl||0);return{t:c.closedAt,v:cum}});
+    let cum=0; const pts=ct.map(c=>{cum+=pa(c);return{t:c.closedAt,v:cum}});
     const W=720,H=130,P=24, vs=pts.map(p=>p.v), mn=Math.min(0,...vs), mx=Math.max(0,...vs), rg=(mx-mn)||1;
     const X=i=>P+(W-2*P)*(pts.length===1?1:i/(pts.length-1)), Y=v=>H-P-(H-2*P)*((v-mn)/rg);
     const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
@@ -1012,7 +1018,7 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
       +'<text x="'+(W-P)+'" y="18" fill="'+col+'" font-size="15" font-weight="700" text-anchor="end">'+fmt$(pts[pts.length-1].v)+'</text>'
       +'<text x="'+P+'" y="'+(H-6)+'" fill="#8fa3b8" font-size="12">'+dt(pts[0].t)+'</text>'
       +'<text x="'+(W-P)+'" y="'+(H-6)+'" fill="#8fa3b8" font-size="12" text-anchor="end">'+dt(pts[pts.length-1].t)+'</text></svg>'
-      +'<div style="color:var(--mute);font-size:12px;margin-top:4px">청산 순서대로 거래 PnL을 더한 값 · '+ct.length+'건</div>';
+      +'<div style="color:var(--mute);font-size:12px;margin-top:4px">청산 순서대로 거래 PnL(보정)을 더한 값 · '+ct.length+'건</div>';
   }
 
   const BT180 = {"메이저와 주식 HIP-3": {"n": 9, "wr": 44.44, "ret": 12.52, "r1": 31.99, "r2": -3.06, "ln": 5, "lr": 22.78, "sn": 4, "sr": -0.31, "hip": 8, "hr": 10.39, "hold": 132.76, "mdd": -253.08, "coins": [["xyz:PURRDAT", 4], ["xyz:ANT", 2], ["xyz:ICE", 2]], "verdict": "표본 부족 (9건)"}, "3차 주식·알트 숏": {"n": 77, "wr": 80.52, "ret": 6.87, "r1": 6.01, "r2": 7.71, "ln": 9, "lr": -1.72, "sn": 68, "sr": 8.01, "hip": 21, "hr": 5.96, "hold": 118.25, "mdd": -337.85, "coins": [["INJ", 8], ["xyz:SKHX", 5], ["UNI", 5]], "verdict": "상위 · 숏 스윙 본체, 승률 81%"}, "3차 알트 롱": {"n": 31, "wr": 64.52, "ret": 6.74, "r1": 14.64, "r2": -0.66, "ln": 31, "lr": 6.74, "sn": 0, "sr": 0, "hip": 0, "hr": 0, "hold": 47.63, "mdd": -414.86, "coins": [["ZEC", 11], ["PUMP", 4], ["ENA", 4]], "verdict": "롱 전용 · 뒤 절반 마이너스"}, "3차 HYPE 숏 스윙": {"n": 17, "wr": 70.59, "ret": 6.01, "r1": 5.85, "r2": 6.15, "ln": 8, "lr": 8.38, "sn": 9, "sr": 3.9, "hip": 0, "hr": 0, "hold": 41.63, "mdd": -53.92, "coins": [["HYPE", 9], ["PURR", 6], ["ETH", 2]], "verdict": "표본 작음 (17건)"}, "3차 HIP-3·알트 숏": {"n": 62, "wr": 56.45, "ret": 5.97, "r1": 2.91, "r2": 9.02, "ln": 18, "lr": 4.27, "sn": 44, "sr": 6.66, "hip": 41, "hr": 4.19, "hold": 63.15, "mdd": -1047.52, "coins": [["xyz:SKHX", 5], ["BTC", 5], ["xyz:NVDA", 4]], "verdict": "상위 · 숏+롱 둘 다 플러스"}, "3차 BTC 숏 스윙": {"n": 20, "wr": 70.0, "ret": 5.73, "r1": 8.59, "r2": 2.87, "ln": 10, "lr": -0.13, "sn": 10, "sr": 11.58, "hip": 2, "hr": 2.57, "hold": 40.6, "mdd": -75.19, "coins": [["BTC", 10], ["ETH", 5], ["xyz:GOLD", 2]], "verdict": "표본 작음 (20건), 숏만 강함"}, "3차 숏 스윙": {"n": 58, "wr": 70.69, "ret": 5.35, "r1": 2.31, "r2": 8.38, "ln": 7, "lr": 1.57, "sn": 51, "sr": 5.86, "hip": 35, "hr": 6.02, "hold": 139.04, "mdd": -260.15, "coins": [["UNI", 4], ["xyz:XYZ100", 4], ["BTC", 4]], "verdict": "상위 · 느린 숏 스윙"}, "바스켓 + ETH 페어": {"n": 17, "wr": 41.18, "ret": 4.67, "r1": 13.7, "r2": -3.36, "ln": 6, "lr": 0.11, "sn": 11, "sr": 7.16, "hip": 12, "hr": -2.53, "hold": 1.17, "mdd": -324.34, "coins": [["xyz:NBIS", 4], ["xyz:LITE", 3], ["ETH", 3]], "verdict": "보유 1.2시간 초단타, 뒤 절반 마이너스"}, "3차 BTC·나스닥 매크로": {"n": 58, "wr": 65.52, "ret": 2.14, "r1": 1.95, "r2": 2.32, "ln": 36, "lr": 2.47, "sn": 22, "sr": 1.59, "hip": 11, "hr": 3.15, "hold": 30.97, "mdd": -90.02, "coins": [["BTC", 27], ["ETH", 19], ["xyz:XYZ100", 5]], "verdict": "상위 · 안정적, 낙폭 최소"}, "알트 스윙 2~4주": {"n": 708, "wr": 45.62, "ret": 0.34, "r1": 0.12, "r2": 0.55, "ln": 343, "lr": 0.1, "sn": 365, "sr": 0.56, "hip": 313, "hr": 0.59, "hold": 1.94, "mdd": -1183.91, "coins": [["BTC", 73], ["HYPE", 71], ["xyz:CL", 55]], "verdict": "708건 초단타, 건당 +0.34%"}, "3차 알트 펌핑 선행": {"n": 50, "wr": 46.0, "ret": 0.34, "r1": 1.21, "r2": -0.54, "ln": 39, "lr": -0.11, "sn": 11, "sr": 1.91, "hip": 29, "hr": 2.72, "hold": 93.06, "mdd": -562.75, "coins": [["xyz:SMSN", 4], ["xyz:KIOXIA", 3], ["xyz:GOOGL", 3]], "verdict": "건당 +0.34%, 뒤 절반 마이너스"}, "ENA고래": {"n": 29, "wr": 75.86, "ret": -0.09, "r1": -0.8, "r2": 0.58, "ln": 10, "lr": -1.77, "sn": 19, "sr": 0.8, "hip": 17, "hr": 1.08, "hold": 11.04, "mdd": -325.96, "coins": [["ETH", 5], ["ZEC", 5], ["xyz:SP500", 5]], "verdict": "규모 지배적, 실력 중립"}, "1티어 A, 알트 바스켓": {"n": 4, "wr": 50.0, "ret": -1.3, "r1": -4.3, "r2": 1.69, "ln": 3, "lr": -0.3, "sn": 1, "sr": -4.31, "hip": 0, "hr": 0, "hold": 16.34, "mdd": -86.03, "coins": [["ZEC", 2], ["ENA", 1], ["NEAR", 1]], "verdict": "표본 부족 (4건)"}, "3차 ZEC·HYPE 롱": {"n": 22, "wr": 63.64, "ret": -3.78, "r1": 4.01, "r2": -11.56, "ln": 20, "lr": -4.34, "sn": 2, "sr": 1.85, "hip": 3, "hr": 4.17, "hold": 21.51, "mdd": -1305.65, "coins": [["HYPE", 12], ["ZEC", 5], ["xyz:SPCX", 1]], "verdict": "뒤 절반 -11.56% 붕괴"}, "3차 메이저·HIP-3": {"n": 112, "wr": 50.89, "ret": -8.43, "r1": -8.78, "r2": -8.08, "ln": 64, "lr": -27.08, "sn": 48, "sr": 16.43, "hip": 83, "hr": -12.61, "hold": 10.39, "mdd": -10442.9, "coins": [["xyz:CL", 29], ["xyz:XYZ100", 23], ["xyz:DRAM", 8]], "verdict": "롱 -27% 재앙, 숏만 +16%"}, "VVV 신호": {"n": 25, "wr": 24.0, "ret": -22.06, "r1": -34.3, "r2": -10.76, "ln": 24, "lr": -22.98, "sn": 1, "sr": 0.03, "hip": 0, "hr": 0, "hold": 27.72, "mdd": -5514.19, "coins": [["BTC", 15], ["VVV", 7], ["ZEC", 3]], "verdict": "건당 -22%, 카피 금지급"}, "ZEC 신호": {"n": 4, "wr": 50.0, "ret": -29.06, "r1": -47.6, "r2": -10.51, "ln": 4, "lr": -29.06, "sn": 0, "sr": 0, "hip": 0, "hr": 0, "hold": 263.25, "mdd": -1261.8, "coins": [["ZEC", 3], ["HYPE", 1]], "verdict": "표본 부족·큰 마이너스"}};
@@ -1041,21 +1047,22 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
     const ct=w.closedTrades||[];
     const rows=ct.slice().reverse().map(c=>{
       const hrs=c.openedAt&&c.closedAt?Math.max(0,Math.round((c.closedAt-c.openedAt)/3600000))+'시간':'-';
-      return '<tr><td>'+esc(c.coin)+(c.hip3?' <span class="badge hip3">HIP-3</span>':'')+'</td><td class="r '+cls(c.pnl)+'">'+fmt$(c.pnl)+'</td><td class="r">'+dt(c.openedAt)+'</td><td class="r">'+dt(c.closedAt)+'</td><td class="r">'+hrs+'</td></tr>';
+      return '<tr><td>'+esc(c.coin)+(c.hip3?' <span class="badge hip3">HIP-3</span>':'')+'</td><td class="r '+cls(pa(c))+'">'+fmt$(pa(c))+'</td><td class="r" style="color:var(--mute);font-size:12px">'+fmt$(c.pnl)+'</td><td class="r">'+dt(c.openedAt)+'</td><td class="r">'+dt(c.closedAt)+'</td><td class="r">'+hrs+'</td></tr>';
     }).join('');
     document.querySelector('#csDetail').innerHTML=
       '<h4>'+esc(w.name)+'<span class="addr">'+shortAddr(w.address)+'</span><span class="paper2">페이퍼 기준</span></h4>'
       +'<div class="dkpis">'
       +'<div class="dkpi"><div class="lab">승률</div><div class="val">'+wr(w)+'</div><div class="sub">'+(w.wins||0)+'승 '+(w.losses||0)+'패</div></div>'
-      +'<div class="dkpi"><div class="lab">누적 실현 PnL</div><div class="val '+cls(w.realizedPnl)+'">'+fmt$(w.realizedPnl)+'</div><div class="sub">수익률 '+pct(w.returnPct)+'</div></div>'
-      +'<div class="dkpi"><div class="lab">미실현 합산</div><div class="val '+cls(w.unrealizedPnl)+'">'+fmt$(w.unrealizedPnl)+'</div><div class="sub">보유 '+(w.openCount||0)+'개 기준</div></div>'
-      +'<div class="dkpi"><div class="lab">총 PnL</div><div class="val '+cls(w.totalPnl??((w.realizedPnl||0)+(w.unrealizedPnl||0)))+'">'+fmt$(w.totalPnl??((w.realizedPnl||0)+(w.unrealizedPnl||0)))+'</div><div class="sub">실현+미실현</div></div>'
+      +'<div class="dkpi"><div class="lab">수익률(보정)</div><div class="val '+cls(w.returnAdjPct)+'">'+(w.returnAdjPct!=null?pct(w.returnAdjPct):'-')+'</div><div class="sub">보정 전 '+pct(w.returnPct)+'</div></div>'
+      +'<div class="dkpi"><div class="lab">청산 손익(보정)</div><div class="val '+cls(wAdj(w))+'">'+fmt$(wAdj(w))+'</div><div class="sub">비용 후</div></div>'
+      +'<div class="dkpi"><div class="lab">미실현(보정)</div><div class="val '+cls(w.unrealizedAdj??w.unrealizedPnl)+'">'+fmt$(w.unrealizedAdj??w.unrealizedPnl)+'</div><div class="sub">보유 '+(w.openCount||0)+'개 기준</div></div>'
+      +'<div class="dkpi"><div class="lab">총손익(보정)</div><div class="val '+cls(w.totalAdj??w.totalPnl)+'">'+fmt$(w.totalAdj??w.totalPnl)+'</div><div class="sub">청산+보유 중</div></div>'
       +'<div class="dkpi"><div class="lab">청산</div><div class="val">'+(w.closedCount||0)+'건</div><div class="sub">보유 '+(w.openCount||0)+'개</div></div>'
-      +'<div class="dkpi"><div class="lab">자산</div><div class="val">'+fmt$(w.equity)+'</div><div class="sub">최대낙폭 -'+Number(w.maxDrawdownPct||0).toFixed(2)+'%</div></div>'
+      +'<div class="dkpi"><div class="lab">보정 전 자산</div><div class="val" style="font-size:16px;color:var(--mute)">'+fmt$(w.equity)+'</div><div class="sub">최대낙폭(보정 전) -'+Number(w.maxDrawdownPct||0).toFixed(2)+'%</div></div>'
       +'</div>'
       +'<h3 style="margin-top:0">누적 PnL 추이</h3><div class="chartbox">'+chart(ct)+'</div>'
       +btSection(w.name)+'<h3>청산 거래 '+(w.closedCount||0)+'건</h3>'
-      +(ct.length?'<div class="tscroll"><table><thead><tr><th>코인</th><th class="r">PnL</th><th class="r">진입</th><th class="r">청산</th><th class="r">보유기간</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="none2">청산 거래 없음</div>');
+      +(ct.length?'<div class="tscroll"><table><thead><tr><th>코인</th><th class="r">PnL(보정)</th><th class="r" style="font-weight:400">보정 전</th><th class="r">진입</th><th class="r">청산</th><th class="r">보유기간</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="none2">청산 거래 없음</div>');
   }
   function renderPerf(){
     const list=sorted();
@@ -1063,7 +1070,7 @@ setInterval(()=>{renderTwaps();renderFeed();renderHero()},30000);
     document.querySelector('#csWList').innerHTML=list.map((w,i)=>
       '<div class="wcard'+(w.address===selAddr?' sel':'')+'" data-addr="'+esc(w.address)+'"><div><span class="rank">'+(i+1)+'</span><span class="nm">'+esc(w.name)+'</span>'
       +'<div class="sub">승률 '+wr(w)+' · 청산 '+(w.closedCount||0)+'건 ('+(w.wins||0)+'승 '+(w.losses||0)+'패)</div></div>'
-      +'<div class="pnl '+cls(w.realizedPnl)+'">'+(w.realizedPnl>0?'+':'')+fmt$(w.realizedPnl)+'</div></div>').join('');
+      +'<div class="pnl '+cls(wAdj(w))+'">'+(wAdj(w)>0?'+':'')+fmt$(wAdj(w))+'</div></div>').join('');
     document.querySelectorAll('#csWList .wcard').forEach(el=>el.onclick=()=>{selAddr=el.dataset.addr;renderPerf();});
     const w=list.find(x=>x.address===selAddr); if(w) detail(w);
   }

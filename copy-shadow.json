@@ -1,7 +1,7 @@
 {
  "snapshot": {
   "startedAt": 1798216377000,
-  "updatedAt": 1798222900000,
+  "updatedAt": 1798226511000,
   "total": {
    "equity": 180000.0,
    "initialEquity": 180000.0,
@@ -418,7 +418,7 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-26 01:32:58 KST",
-   "updatedAt": "2026-12-26 03:21:40 KST",
+   "updatedAt": "2026-12-26 04:21:52 KST",
    "total": {
     "equity": 4000.0,
     "initialEquity": 4000.0,

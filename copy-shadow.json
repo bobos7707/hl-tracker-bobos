@@ -1,28 +1,28 @@
 {
  "snapshot": {
   "startedAt": 1798216377000,
-  "updatedAt": 1798245236000,
+  "updatedAt": 1798249001000,
   "total": {
-   "equity": 180000.0,
+   "equity": 180000.13,
    "initialEquity": 180000.0,
    "returnPct": 0.0,
    "realizedPnl": 0.0,
-   "fees": 0.0,
+   "fees": 0.05,
    "funding": 0.0,
-   "unrealizedPnl": 0.0,
-   "totalPnl": 0.0,
+   "unrealizedPnl": 0.17,
+   "totalPnl": 0.17,
    "winRate": null,
    "closedCount": 0,
    "wins": 0,
    "losses": 0,
-   "openCount": 0,
-   "openHip3Count": 0,
+   "openCount": 1,
+   "openHip3Count": 1,
    "unitNotional": 100.0,
    "closedNetAdj": 0,
    "exTop3Adj": null,
-   "unrealizedAdj": 0.0,
-   "openRealizedAdj": 0.0,
-   "totalAdj": 0.0,
+   "unrealizedAdj": 0.17,
+   "openRealizedAdj": -0.04,
+   "totalAdj": 0.13,
    "returnAdjPct": 0.0,
    "judgment": {
     "closed": 0,
@@ -109,22 +109,22 @@
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 10000.0,
-    "returnPct": 0.0,
+    "equity": 10000.13,
+    "returnPct": 0.001,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
     "winRate": null,
     "closedTrades": [],
-    "maxDrawdownPct": 0.0,
-    "openCount": 0,
-    "unrealizedPnl": 0.0,
-    "totalPnl": 0.0,
+    "maxDrawdownPct": 0.005,
+    "openCount": 1,
+    "unrealizedPnl": 0.17,
+    "totalPnl": 0.17,
     "closedNetAdj": 0,
-    "unrealizedAdj": 0.0,
-    "totalAdj": 0.0,
-    "returnAdjPct": 0.0
+    "unrealizedAdj": 0.17,
+    "totalAdj": 0.13,
+    "returnAdjPct": 0.001
    },
    {
     "name": "메이저와 주식 HIP-3",
@@ -407,7 +407,19 @@
     "returnAdjPct": 0.0
    }
   ],
-  "positions": [],
+  "positions": [
+   {
+    "walletName": "알트 스윙 2~4주",
+    "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
+    "coin": "xyz:CRCL",
+    "qty": 2.0734412905098596,
+    "avgEntry": 48.2386458,
+    "hip3": true,
+    "mark": 48.323,
+    "unrealizedPnl": 0.17,
+    "side": "long"
+   }
+  ],
   "settings": {
    "unit_notional": 100.0,
    "capital_per_wallet": 10000.0,
@@ -418,7 +430,7 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-26 01:32:58 KST",
-   "updatedAt": "2026-12-26 09:33:56 KST",
+   "updatedAt": "2026-12-26 10:36:41 KST",
    "total": {
     "equity": 4000.0,
     "initialEquity": 4000.0,

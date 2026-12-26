@@ -1,16 +1,16 @@
 {
  "snapshot": {
   "startedAt": 1798216377000,
-  "updatedAt": 1798323529000,
+  "updatedAt": 1798327297000,
   "total": {
-   "equity": 179999.78,
+   "equity": 179999.92,
    "initialEquity": 180000.0,
    "returnPct": -0.0,
    "realizedPnl": 0.0,
-   "fees": 0.14,
-   "funding": -0.0,
-   "unrealizedPnl": -0.08,
-   "totalPnl": -0.08,
+   "fees": 0.18,
+   "funding": -0.01,
+   "unrealizedPnl": 0.11,
+   "totalPnl": 0.11,
    "winRate": null,
    "closedCount": 0,
    "wins": 0,
@@ -20,9 +20,9 @@
    "unitNotional": 100.0,
    "closedNetAdj": 0,
    "exTop3Adj": null,
-   "unrealizedAdj": -0.08,
-   "openRealizedAdj": -0.14,
-   "totalAdj": -0.22,
+   "unrealizedAdj": 0.11,
+   "openRealizedAdj": -0.19,
+   "totalAdj": -0.08,
    "returnAdjPct": -0.0,
    "judgment": {
     "closed": 0,
@@ -109,7 +109,7 @@
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 9999.28,
+    "equity": 9999.29,
     "returnPct": -0.007,
     "realizedPnl": 0.0,
     "closedCount": 0,
@@ -123,7 +123,7 @@
     "totalPnl": -0.69,
     "closedNetAdj": 0,
     "unrealizedAdj": -0.69,
-    "totalAdj": -0.72,
+    "totalAdj": -0.71,
     "returnAdjPct": -0.007
    },
    {
@@ -149,22 +149,22 @@
    {
     "name": "VVV 신호",
     "address": "0x874226b22939904f436ff0434e1fd0ab257c8427",
-    "equity": 10000.5,
-    "returnPct": 0.005,
+    "equity": 10000.64,
+    "returnPct": 0.006,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
     "winRate": null,
     "closedTrades": [],
-    "maxDrawdownPct": 0.033,
+    "maxDrawdownPct": 0.038,
     "openCount": 2,
-    "unrealizedPnl": 0.61,
-    "totalPnl": 0.61,
+    "unrealizedPnl": 0.8,
+    "totalPnl": 0.8,
     "closedNetAdj": 0,
-    "unrealizedAdj": 0.61,
-    "totalAdj": 0.5,
-    "returnAdjPct": 0.005
+    "unrealizedAdj": 0.8,
+    "totalAdj": 0.64,
+    "returnAdjPct": 0.006
    },
    {
     "name": "ZEC 신호",
@@ -415,7 +415,7 @@
     "qty": 2.0734412905098596,
     "avgEntry": 48.2386458,
     "hip3": true,
-    "mark": 47.906,
+    "mark": 47.908,
     "unrealizedPnl": -0.69,
     "side": "long"
    },
@@ -423,11 +423,11 @@
     "walletName": "VVV 신호",
     "address": "0x874226b22939904f436ff0434e1fd0ab257c8427",
     "coin": "BTC",
-    "qty": 0.002060891707196715,
-    "avgEntry": 49380.75274411367,
+    "qty": 0.00412178341439343,
+    "avgEntry": 49204.52822205683,
     "hip3": false,
-    "mark": 49246.5,
-    "unrealizedPnl": -0.28,
+    "mark": 49301.5,
+    "unrealizedPnl": 0.4,
     "side": "long"
    },
    {
@@ -437,8 +437,8 @@
     "qty": 3.0384977667041415,
     "avgEntry": 32.9175822,
     "hip3": false,
-    "mark": 33.209,
-    "unrealizedPnl": 0.89,
+    "mark": 33.0495,
+    "unrealizedPnl": 0.4,
     "side": "long"
    }
   ],
@@ -452,7 +452,7 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-26 01:32:58 KST",
-   "updatedAt": "2026-12-27 07:18:49 KST",
+   "updatedAt": "2026-12-27 08:21:37 KST",
    "total": {
     "equity": 4000.0,
     "initialEquity": 4000.0,

@@ -1,16 +1,16 @@
 {
  "snapshot": {
   "startedAt": 1798216377000,
-  "updatedAt": 1798286093000,
+  "updatedAt": 1798289872000,
   "total": {
-   "equity": 179999.03,
+   "equity": 179999.18,
    "initialEquity": 180000.0,
-   "returnPct": -0.001,
+   "returnPct": -0.0,
    "realizedPnl": 0.0,
    "fees": 0.05,
    "funding": 0.04,
-   "unrealizedPnl": -0.97,
-   "totalPnl": -0.97,
+   "unrealizedPnl": -0.82,
+   "totalPnl": -0.82,
    "winRate": null,
    "closedCount": 0,
    "wins": 0,
@@ -20,10 +20,10 @@
    "unitNotional": 100.0,
    "closedNetAdj": 0,
    "exTop3Adj": null,
-   "unrealizedAdj": -0.97,
-   "openRealizedAdj": -0.0,
-   "totalAdj": -0.97,
-   "returnAdjPct": -0.001,
+   "unrealizedAdj": -0.82,
+   "openRealizedAdj": -0.01,
+   "totalAdj": -0.82,
+   "returnAdjPct": -0.0,
    "judgment": {
     "closed": 0,
     "min_closed": 50,
@@ -109,8 +109,8 @@
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 9999.03,
-    "returnPct": -0.01,
+    "equity": 9999.18,
+    "returnPct": -0.008,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -119,12 +119,12 @@
     "closedTrades": [],
     "maxDrawdownPct": 0.02,
     "openCount": 1,
-    "unrealizedPnl": -0.97,
-    "totalPnl": -0.97,
+    "unrealizedPnl": -0.82,
+    "totalPnl": -0.82,
     "closedNetAdj": 0,
-    "unrealizedAdj": -0.97,
-    "totalAdj": -0.97,
-    "returnAdjPct": -0.01
+    "unrealizedAdj": -0.82,
+    "totalAdj": -0.82,
+    "returnAdjPct": -0.008
    },
    {
     "name": "메이저와 주식 HIP-3",
@@ -415,8 +415,8 @@
     "qty": 2.0734412905098596,
     "avgEntry": 48.2386458,
     "hip3": true,
-    "mark": 47.772,
-    "unrealizedPnl": -0.97,
+    "mark": 47.845,
+    "unrealizedPnl": -0.82,
     "side": "long"
    }
   ],
@@ -430,7 +430,7 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-26 01:32:58 KST",
-   "updatedAt": "2026-12-26 20:54:53 KST",
+   "updatedAt": "2026-12-26 21:57:52 KST",
    "total": {
     "equity": 4000.0,
     "initialEquity": 4000.0,

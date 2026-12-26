@@ -1,16 +1,16 @@
 {
  "snapshot": {
   "startedAt": 1798216377000,
-  "updatedAt": 1798252601000,
+  "updatedAt": 1798256406000,
   "total": {
-   "equity": 180000.14,
+   "equity": 179999.4,
    "initialEquity": 180000.0,
-   "returnPct": 0.0,
+   "returnPct": -0.0,
    "realizedPnl": 0.0,
    "fees": 0.05,
-   "funding": 0.0,
-   "unrealizedPnl": 0.19,
-   "totalPnl": 0.19,
+   "funding": 0.01,
+   "unrealizedPnl": -0.57,
+   "totalPnl": -0.57,
    "winRate": null,
    "closedCount": 0,
    "wins": 0,
@@ -20,10 +20,10 @@
    "unitNotional": 100.0,
    "closedNetAdj": 0,
    "exTop3Adj": null,
-   "unrealizedAdj": 0.19,
-   "openRealizedAdj": -0.04,
-   "totalAdj": 0.14,
-   "returnAdjPct": 0.0,
+   "unrealizedAdj": -0.57,
+   "openRealizedAdj": -0.03,
+   "totalAdj": -0.6,
+   "returnAdjPct": -0.0,
    "judgment": {
     "closed": 0,
     "min_closed": 50,
@@ -109,22 +109,22 @@
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 10000.14,
-    "returnPct": 0.001,
+    "equity": 9999.4,
+    "returnPct": -0.006,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
     "winRate": null,
     "closedTrades": [],
-    "maxDrawdownPct": 0.005,
+    "maxDrawdownPct": 0.01,
     "openCount": 1,
-    "unrealizedPnl": 0.19,
-    "totalPnl": 0.19,
+    "unrealizedPnl": -0.57,
+    "totalPnl": -0.57,
     "closedNetAdj": 0,
-    "unrealizedAdj": 0.19,
-    "totalAdj": 0.14,
-    "returnAdjPct": 0.001
+    "unrealizedAdj": -0.57,
+    "totalAdj": -0.6,
+    "returnAdjPct": -0.006
    },
    {
     "name": "메이저와 주식 HIP-3",
@@ -415,8 +415,8 @@
     "qty": 2.0734412905098596,
     "avgEntry": 48.2386458,
     "hip3": true,
-    "mark": 48.328,
-    "unrealizedPnl": 0.19,
+    "mark": 47.963,
+    "unrealizedPnl": -0.57,
     "side": "long"
    }
   ],
@@ -430,7 +430,7 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-26 01:32:58 KST",
-   "updatedAt": "2026-12-26 11:36:41 KST",
+   "updatedAt": "2026-12-26 12:40:07 KST",
    "total": {
     "equity": 4000.0,
     "initialEquity": 4000.0,

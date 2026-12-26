@@ -1,16 +1,16 @@
 {
  "snapshot": {
   "startedAt": 1798216377000,
-  "updatedAt": 1798282336000,
+  "updatedAt": 1798286093000,
   "total": {
-   "equity": 179998.68,
+   "equity": 179999.03,
    "initialEquity": 180000.0,
    "returnPct": -0.001,
    "realizedPnl": 0.0,
    "fees": 0.05,
-   "funding": 0.05,
-   "unrealizedPnl": -1.33,
-   "totalPnl": -1.33,
+   "funding": 0.04,
+   "unrealizedPnl": -0.97,
+   "totalPnl": -0.97,
    "winRate": null,
    "closedCount": 0,
    "wins": 0,
@@ -20,9 +20,9 @@
    "unitNotional": 100.0,
    "closedNetAdj": 0,
    "exTop3Adj": null,
-   "unrealizedAdj": -1.33,
-   "openRealizedAdj": 0.01,
-   "totalAdj": -1.32,
+   "unrealizedAdj": -0.97,
+   "openRealizedAdj": -0.0,
+   "totalAdj": -0.97,
    "returnAdjPct": -0.001,
    "judgment": {
     "closed": 0,
@@ -109,8 +109,8 @@
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 9998.68,
-    "returnPct": -0.013,
+    "equity": 9999.03,
+    "returnPct": -0.01,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -119,12 +119,12 @@
     "closedTrades": [],
     "maxDrawdownPct": 0.02,
     "openCount": 1,
-    "unrealizedPnl": -1.33,
-    "totalPnl": -1.33,
+    "unrealizedPnl": -0.97,
+    "totalPnl": -0.97,
     "closedNetAdj": 0,
-    "unrealizedAdj": -1.33,
-    "totalAdj": -1.32,
-    "returnAdjPct": -0.013
+    "unrealizedAdj": -0.97,
+    "totalAdj": -0.97,
+    "returnAdjPct": -0.01
    },
    {
     "name": "메이저와 주식 HIP-3",
@@ -415,8 +415,8 @@
     "qty": 2.0734412905098596,
     "avgEntry": 48.2386458,
     "hip3": true,
-    "mark": 47.599,
-    "unrealizedPnl": -1.33,
+    "mark": 47.772,
+    "unrealizedPnl": -0.97,
     "side": "long"
    }
   ],
@@ -430,7 +430,7 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-26 01:32:58 KST",
-   "updatedAt": "2026-12-26 19:52:16 KST",
+   "updatedAt": "2026-12-26 20:54:53 KST",
    "total": {
     "equity": 4000.0,
     "initialEquity": 4000.0,

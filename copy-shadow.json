@@ -1,16 +1,16 @@
 {
  "snapshot": {
   "startedAt": 1798216377000,
-  "updatedAt": 1798249001000,
+  "updatedAt": 1798252601000,
   "total": {
-   "equity": 180000.13,
+   "equity": 180000.14,
    "initialEquity": 180000.0,
    "returnPct": 0.0,
    "realizedPnl": 0.0,
    "fees": 0.05,
    "funding": 0.0,
-   "unrealizedPnl": 0.17,
-   "totalPnl": 0.17,
+   "unrealizedPnl": 0.19,
+   "totalPnl": 0.19,
    "winRate": null,
    "closedCount": 0,
    "wins": 0,
@@ -20,9 +20,9 @@
    "unitNotional": 100.0,
    "closedNetAdj": 0,
    "exTop3Adj": null,
-   "unrealizedAdj": 0.17,
+   "unrealizedAdj": 0.19,
    "openRealizedAdj": -0.04,
-   "totalAdj": 0.13,
+   "totalAdj": 0.14,
    "returnAdjPct": 0.0,
    "judgment": {
     "closed": 0,
@@ -109,7 +109,7 @@
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 10000.13,
+    "equity": 10000.14,
     "returnPct": 0.001,
     "realizedPnl": 0.0,
     "closedCount": 0,
@@ -119,11 +119,11 @@
     "closedTrades": [],
     "maxDrawdownPct": 0.005,
     "openCount": 1,
-    "unrealizedPnl": 0.17,
-    "totalPnl": 0.17,
+    "unrealizedPnl": 0.19,
+    "totalPnl": 0.19,
     "closedNetAdj": 0,
-    "unrealizedAdj": 0.17,
-    "totalAdj": 0.13,
+    "unrealizedAdj": 0.19,
+    "totalAdj": 0.14,
     "returnAdjPct": 0.001
    },
    {
@@ -415,8 +415,8 @@
     "qty": 2.0734412905098596,
     "avgEntry": 48.2386458,
     "hip3": true,
-    "mark": 48.323,
-    "unrealizedPnl": 0.17,
+    "mark": 48.328,
+    "unrealizedPnl": 0.19,
     "side": "long"
    }
   ],
@@ -430,7 +430,7 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-26 01:32:58 KST",
-   "updatedAt": "2026-12-26 10:36:41 KST",
+   "updatedAt": "2026-12-26 11:36:41 KST",
    "total": {
     "equity": 4000.0,
     "initialEquity": 4000.0,

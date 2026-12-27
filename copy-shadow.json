@@ -1,16 +1,16 @@
 {
  "snapshot": {
   "startedAt": 1798216377000,
-  "updatedAt": 1798378793000,
+  "updatedAt": 1798382560000,
   "total": {
-   "equity": 179996.5,
+   "equity": 180001.05,
    "initialEquity": 180000.0,
-   "returnPct": -0.002,
+   "returnPct": 0.001,
    "realizedPnl": 0.0,
    "fees": 0.18,
    "funding": -0.08,
-   "unrealizedPnl": -3.24,
-   "totalPnl": -3.24,
+   "unrealizedPnl": 1.31,
+   "totalPnl": 1.31,
    "winRate": null,
    "closedCount": 0,
    "wins": 0,
@@ -20,10 +20,10 @@
    "unitNotional": 100.0,
    "closedNetAdj": 0,
    "exTop3Adj": null,
-   "unrealizedAdj": -3.24,
+   "unrealizedAdj": 1.31,
    "openRealizedAdj": -0.26,
-   "totalAdj": -3.5,
-   "returnAdjPct": -0.002,
+   "totalAdj": 1.05,
+   "returnAdjPct": 0.001,
    "judgment": {
     "closed": 0,
     "min_closed": 50,
@@ -109,8 +109,8 @@
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 9999.25,
-    "returnPct": -0.008,
+    "equity": 10000.06,
+    "returnPct": 0.001,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -119,12 +119,12 @@
     "closedTrades": [],
     "maxDrawdownPct": 0.02,
     "openCount": 1,
-    "unrealizedPnl": -0.71,
-    "totalPnl": -0.71,
+    "unrealizedPnl": 0.1,
+    "totalPnl": 0.1,
     "closedNetAdj": 0,
-    "unrealizedAdj": -0.71,
-    "totalAdj": -0.75,
-    "returnAdjPct": -0.008
+    "unrealizedAdj": 0.1,
+    "totalAdj": 0.06,
+    "returnAdjPct": 0.001
    },
    {
     "name": "메이저와 주식 HIP-3",
@@ -149,8 +149,8 @@
    {
     "name": "VVV 신호",
     "address": "0x874226b22939904f436ff0434e1fd0ab257c8427",
-    "equity": 9997.25,
-    "returnPct": -0.027,
+    "equity": 10000.99,
+    "returnPct": 0.01,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -159,12 +159,12 @@
     "closedTrades": [],
     "maxDrawdownPct": 0.072,
     "openCount": 2,
-    "unrealizedPnl": -2.54,
-    "totalPnl": -2.54,
+    "unrealizedPnl": 1.21,
+    "totalPnl": 1.21,
     "closedNetAdj": 0,
-    "unrealizedAdj": -2.54,
-    "totalAdj": -2.75,
-    "returnAdjPct": -0.027
+    "unrealizedAdj": 1.21,
+    "totalAdj": 0.99,
+    "returnAdjPct": 0.01
    },
    {
     "name": "ZEC 신호",
@@ -415,8 +415,8 @@
     "qty": 2.0734412905098596,
     "avgEntry": 48.2386458,
     "hip3": true,
-    "mark": 47.898,
-    "unrealizedPnl": -0.71,
+    "mark": 48.287,
+    "unrealizedPnl": 0.1,
     "side": "long"
    },
    {
@@ -426,8 +426,8 @@
     "qty": 0.00412178341439343,
     "avgEntry": 49204.52822205683,
     "hip3": false,
-    "mark": 49363.5,
-    "unrealizedPnl": 0.66,
+    "mark": 49953.5,
+    "unrealizedPnl": 3.09,
     "side": "long"
    },
    {
@@ -437,8 +437,8 @@
     "qty": 3.0384977667041415,
     "avgEntry": 32.9175822,
     "hip3": false,
-    "mark": 31.8675,
-    "unrealizedPnl": -3.19,
+    "mark": 32.2995,
+    "unrealizedPnl": -1.88,
     "side": "long"
    }
   ],
@@ -452,7 +452,7 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-26 01:32:58 KST",
-   "updatedAt": "2026-12-27 22:39:53 KST",
+   "updatedAt": "2026-12-27 23:42:40 KST",
    "total": {
     "equity": 4000.0,
     "initialEquity": 4000.0,

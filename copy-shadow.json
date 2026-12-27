@@ -1,29 +1,29 @@
 {
  "snapshot": {
   "startedAt": 1798216377000,
-  "updatedAt": 1798386162000,
+  "updatedAt": 1798389955000,
   "total": {
-   "equity": 180000.22,
+   "equity": 179999.84,
    "initialEquity": 180000.0,
-   "returnPct": 0.0,
+   "returnPct": -0.0,
    "realizedPnl": 0.0,
-   "fees": 0.18,
-   "funding": -0.08,
-   "unrealizedPnl": 0.48,
-   "totalPnl": 0.48,
+   "fees": 0.32,
+   "funding": -0.09,
+   "unrealizedPnl": 0.25,
+   "totalPnl": 0.25,
    "winRate": null,
    "closedCount": 0,
    "wins": 0,
    "losses": 0,
-   "openCount": 3,
+   "openCount": 4,
    "openHip3Count": 1,
    "unitNotional": 100.0,
    "closedNetAdj": 0,
    "exTop3Adj": null,
-   "unrealizedAdj": 0.48,
-   "openRealizedAdj": -0.26,
-   "totalAdj": 0.22,
-   "returnAdjPct": 0.0,
+   "unrealizedAdj": 0.25,
+   "openRealizedAdj": -0.41,
+   "totalAdj": -0.16,
+   "returnAdjPct": -0.0,
    "judgment": {
     "closed": 0,
     "min_closed": 50,
@@ -109,8 +109,8 @@
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 10000.07,
-    "returnPct": 0.001,
+    "equity": 9999.22,
+    "returnPct": -0.008,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -118,13 +118,13 @@
     "winRate": null,
     "closedTrades": [],
     "maxDrawdownPct": 0.02,
-    "openCount": 1,
-    "unrealizedPnl": 0.11,
-    "totalPnl": 0.11,
+    "openCount": 2,
+    "unrealizedPnl": -0.59,
+    "totalPnl": -0.59,
     "closedNetAdj": 0,
-    "unrealizedAdj": 0.11,
-    "totalAdj": 0.07,
-    "returnAdjPct": 0.001
+    "unrealizedAdj": -0.59,
+    "totalAdj": -0.78,
+    "returnAdjPct": -0.008
    },
    {
     "name": "메이저와 주식 HIP-3",
@@ -149,8 +149,8 @@
    {
     "name": "VVV 신호",
     "address": "0x874226b22939904f436ff0434e1fd0ab257c8427",
-    "equity": 10000.15,
-    "returnPct": 0.002,
+    "equity": 10000.62,
+    "returnPct": 0.006,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -159,12 +159,12 @@
     "closedTrades": [],
     "maxDrawdownPct": 0.072,
     "openCount": 2,
-    "unrealizedPnl": 0.37,
-    "totalPnl": 0.37,
+    "unrealizedPnl": 0.84,
+    "totalPnl": 0.84,
     "closedNetAdj": 0,
-    "unrealizedAdj": 0.37,
-    "totalAdj": 0.15,
-    "returnAdjPct": 0.002
+    "unrealizedAdj": 0.84,
+    "totalAdj": 0.62,
+    "returnAdjPct": 0.006
    },
    {
     "name": "ZEC 신호",
@@ -411,12 +411,23 @@
    {
     "walletName": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
+    "coin": "HYPE",
+    "qty": -4.325602520384402,
+    "avgEntry": 69.31130163333334,
+    "hip3": false,
+    "mark": 69.5105,
+    "unrealizedPnl": -0.86,
+    "side": "short"
+   },
+   {
+    "walletName": "알트 스윙 2~4주",
+    "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
     "coin": "xyz:CRCL",
     "qty": 2.0734412905098596,
     "avgEntry": 48.2386458,
     "hip3": true,
-    "mark": 48.293,
-    "unrealizedPnl": 0.11,
+    "mark": 48.369,
+    "unrealizedPnl": 0.27,
     "side": "long"
    },
    {
@@ -426,8 +437,8 @@
     "qty": 0.00412178341439343,
     "avgEntry": 49204.52822205683,
     "hip3": false,
-    "mark": 49868.5,
-    "unrealizedPnl": 2.74,
+    "mark": 49918.5,
+    "unrealizedPnl": 2.94,
     "side": "long"
    },
    {
@@ -437,8 +448,8 @@
     "qty": 3.0384977667041415,
     "avgEntry": 32.9175822,
     "hip3": false,
-    "mark": 32.1385,
-    "unrealizedPnl": -2.37,
+    "mark": 32.225,
+    "unrealizedPnl": -2.1,
     "side": "long"
    }
   ],
@@ -452,24 +463,24 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-26 01:32:58 KST",
-   "updatedAt": "2026-12-28 00:42:42 KST",
+   "updatedAt": "2026-12-28 01:45:55 KST",
    "total": {
-    "equity": 4000.0,
+    "equity": 3999.71,
     "initialEquity": 4000.0,
     "unitNotional": 100.0,
-    "returnPct": 0.0,
+    "returnPct": -0.007,
     "realizedPnl": 0.0,
-    "fees": 0.0,
+    "fees": 0.04,
     "funding": 0.0,
-    "unrealizedPnl": 0.0,
-    "totalPnl": 0,
+    "unrealizedPnl": -0.24,
+    "totalPnl": -0.24,
     "winRate": null,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
-    "openCount": 0,
+    "openCount": 1,
     "openHip3Count": 0,
-    "maxDrawdownPct": 0.0
+    "maxDrawdownPct": 0.01
    },
    "judgment": {
     "closed": 0,
@@ -481,7 +492,20 @@
     "ready": false,
     "pass": false
    },
-   "positions": []
+   "positions": [
+    {
+     "walletName": "알트 스윙 2~4주",
+     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
+     "coin": "HYPE",
+     "side": "short",
+     "qty": -1.4418675067948006,
+     "avgEntry": 69.3406291,
+     "mark": 69.5105,
+     "hip3": false,
+     "unrealizedPnl": -0.24,
+     "notionalAtEntry": 100.0
+    }
+   ]
   }
  }
 }

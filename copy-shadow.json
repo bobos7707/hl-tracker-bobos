@@ -1,16 +1,16 @@
 {
  "snapshot": {
   "startedAt": 1798216377000,
-  "updatedAt": 1798338459000,
+  "updatedAt": 1798342071000,
   "total": {
-   "equity": 179998.17,
+   "equity": 179998.02,
    "initialEquity": 180000.0,
    "returnPct": -0.001,
    "realizedPnl": 0.0,
    "fees": 0.18,
    "funding": -0.02,
-   "unrealizedPnl": -1.63,
-   "totalPnl": -1.63,
+   "unrealizedPnl": -1.78,
+   "totalPnl": -1.78,
    "winRate": null,
    "closedCount": 0,
    "wins": 0,
@@ -20,9 +20,9 @@
    "unitNotional": 100.0,
    "closedNetAdj": 0,
    "exTop3Adj": null,
-   "unrealizedAdj": -1.63,
+   "unrealizedAdj": -1.78,
    "openRealizedAdj": -0.2,
-   "totalAdj": -1.83,
+   "totalAdj": -1.98,
    "returnAdjPct": -0.001,
    "judgment": {
     "closed": 0,
@@ -119,10 +119,10 @@
     "closedTrades": [],
     "maxDrawdownPct": 0.02,
     "openCount": 1,
-    "unrealizedPnl": -0.79,
-    "totalPnl": -0.79,
+    "unrealizedPnl": -0.8,
+    "totalPnl": -0.8,
     "closedNetAdj": 0,
-    "unrealizedAdj": -0.79,
+    "unrealizedAdj": -0.8,
     "totalAdj": -0.82,
     "returnAdjPct": -0.008
    },
@@ -149,22 +149,22 @@
    {
     "name": "VVV 신호",
     "address": "0x874226b22939904f436ff0434e1fd0ab257c8427",
-    "equity": 9998.98,
-    "returnPct": -0.01,
+    "equity": 9998.84,
+    "returnPct": -0.012,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
     "losses": 0,
     "winRate": null,
     "closedTrades": [],
-    "maxDrawdownPct": 0.046,
+    "maxDrawdownPct": 0.047,
     "openCount": 2,
-    "unrealizedPnl": -0.84,
-    "totalPnl": -0.84,
+    "unrealizedPnl": -0.98,
+    "totalPnl": -0.98,
     "closedNetAdj": 0,
-    "unrealizedAdj": -0.84,
-    "totalAdj": -1.02,
-    "returnAdjPct": -0.01
+    "unrealizedAdj": -0.98,
+    "totalAdj": -1.16,
+    "returnAdjPct": -0.012
    },
    {
     "name": "ZEC 신호",
@@ -415,8 +415,8 @@
     "qty": 2.0734412905098596,
     "avgEntry": 48.2386458,
     "hip3": true,
-    "mark": 47.858,
-    "unrealizedPnl": -0.79,
+    "mark": 47.853,
+    "unrealizedPnl": -0.8,
     "side": "long"
    },
    {
@@ -426,8 +426,8 @@
     "qty": 0.00412178341439343,
     "avgEntry": 49204.52822205683,
     "hip3": false,
-    "mark": 49200.5,
-    "unrealizedPnl": -0.02,
+    "mark": 49234.5,
+    "unrealizedPnl": 0.12,
     "side": "long"
    },
    {
@@ -437,8 +437,8 @@
     "qty": 3.0384977667041415,
     "avgEntry": 32.9175822,
     "hip3": false,
-    "mark": 32.6455,
-    "unrealizedPnl": -0.83,
+    "mark": 32.5535,
+    "unrealizedPnl": -1.11,
     "side": "long"
    }
   ],
@@ -452,7 +452,7 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-26 01:32:58 KST",
-   "updatedAt": "2026-12-27 11:27:39 KST",
+   "updatedAt": "2026-12-27 12:27:51 KST",
    "total": {
     "equity": 4000.0,
     "initialEquity": 4000.0,

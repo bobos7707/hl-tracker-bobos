@@ -1,16 +1,16 @@
 {
  "snapshot": {
   "startedAt": 1798216377000,
-  "updatedAt": 1798873793000,
+  "updatedAt": 1798877412000,
   "total": {
-   "equity": 162595.41,
+   "equity": 163362.05,
    "initialEquity": 180000.0,
-   "returnPct": -9.669,
-   "realizedPnl": -12072.24,
-   "fees": 521.09,
-   "funding": 77.14,
-   "unrealizedPnl": -4888.4,
-   "totalPnl": -16960.64,
+   "returnPct": -9.243,
+   "realizedPnl": -12073.04,
+   "fees": 521.11,
+   "funding": 71.87,
+   "unrealizedPnl": -4115.66,
+   "totalPnl": -16188.7,
    "winRate": 39.7,
    "closedCount": 58,
    "wins": 23,
@@ -20,10 +20,10 @@
    "unitNotional": 100.0,
    "closedNetAdj": -12556.48,
    "exTop3Adj": -17311.85,
-   "unrealizedAdj": -4888.4,
-   "openRealizedAdj": 40.3,
-   "totalAdj": -17404.58,
-   "returnAdjPct": -9.669,
+   "unrealizedAdj": -4115.66,
+   "openRealizedAdj": 34.2,
+   "totalAdj": -16637.94,
+   "returnAdjPct": -9.243,
    "judgment": {
     "closed": 58,
     "min_closed": 50,
@@ -49,8 +49,8 @@
    {
     "name": "1티어 A, 알트 바스켓",
     "address": "0x1c9e242d85fc0e4376ad1ea56143b9fdf9f61017",
-    "equity": 10202.54,
-    "returnPct": 2.025,
+    "equity": 10189.5,
+    "returnPct": 1.895,
     "realizedPnl": 135.79,
     "closedCount": 1,
     "wins": 0,
@@ -66,14 +66,14 @@
       "closedAt": 1798681080000
      }
     ],
-    "maxDrawdownPct": 1.175,
+    "maxDrawdownPct": 1.178,
     "openCount": 1,
-    "unrealizedPnl": 68.84,
-    "totalPnl": 204.63,
+    "unrealizedPnl": 55.8,
+    "totalPnl": 191.59,
     "closedNetAdj": -18.58,
-    "unrealizedAdj": 68.84,
-    "totalAdj": 202.54,
-    "returnAdjPct": 2.025
+    "unrealizedAdj": 55.8,
+    "totalAdj": 189.5,
+    "returnAdjPct": 1.895
    },
    {
     "name": "1티어 B, 알트 바스켓",
@@ -98,8 +98,8 @@
    {
     "name": "바스켓 + ETH 페어",
     "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
-    "equity": 10642.62,
-    "returnPct": 6.426,
+    "equity": 10645.9,
+    "returnPct": 6.459,
     "realizedPnl": 592.79,
     "closedCount": 10,
     "wins": 7,
@@ -189,18 +189,18 @@
     ],
     "maxDrawdownPct": 1.318,
     "openCount": 11,
-    "unrealizedPnl": 94.08,
-    "totalPnl": 686.87,
+    "unrealizedPnl": 97.45,
+    "totalPnl": 690.24,
     "closedNetAdj": 547.43,
-    "unrealizedAdj": 94.08,
-    "totalAdj": 642.62,
-    "returnAdjPct": 6.426
+    "unrealizedAdj": 97.45,
+    "totalAdj": 645.9,
+    "returnAdjPct": 6.459
    },
    {
     "name": "알트 스윙 2~4주",
     "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
-    "equity": 9891.78,
-    "returnPct": -1.082,
+    "equity": 9891.55,
+    "returnPct": -1.084,
     "realizedPnl": -113.9,
     "closedCount": 27,
     "wins": 3,
@@ -426,18 +426,18 @@
     ],
     "maxDrawdownPct": 1.341,
     "openCount": 2,
-    "unrealizedPnl": 12.16,
-    "totalPnl": -101.74,
+    "unrealizedPnl": 11.93,
+    "totalPnl": -101.97,
     "closedNetAdj": -124.63,
-    "unrealizedAdj": 12.16,
-    "totalAdj": -108.22,
-    "returnAdjPct": -1.082
+    "unrealizedAdj": 11.93,
+    "totalAdj": -108.45,
+    "returnAdjPct": -1.084
    },
    {
     "name": "메이저와 주식 HIP-3",
     "address": "0x389bc420bc8d09d463c0afd8674107000dc1a93b",
-    "equity": -5313.54,
-    "returnPct": -153.135,
+    "equity": -5107.44,
+    "returnPct": -151.074,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -446,18 +446,18 @@
     "closedTrades": [],
     "maxDrawdownPct": 192.766,
     "openCount": 1,
-    "unrealizedPnl": -15222.18,
-    "totalPnl": -15222.18,
+    "unrealizedPnl": -15015.7,
+    "totalPnl": -15015.7,
     "closedNetAdj": 0,
-    "unrealizedAdj": -15222.18,
-    "totalAdj": -15313.54,
-    "returnAdjPct": -153.135
+    "unrealizedAdj": -15015.7,
+    "totalAdj": -15107.44,
+    "returnAdjPct": -151.074
    },
    {
     "name": "VVV 신호",
     "address": "0x874226b22939904f436ff0434e1fd0ab257c8427",
-    "equity": 9954.07,
-    "returnPct": -0.459,
+    "equity": 9950.9,
+    "returnPct": -0.491,
     "realizedPnl": -31.77,
     "closedCount": 3,
     "wins": 1,
@@ -489,14 +489,14 @@
       "closedAt": 1798839657000
      }
     ],
-    "maxDrawdownPct": 2.535,
+    "maxDrawdownPct": 2.562,
     "openCount": 2,
-    "unrealizedPnl": -7.02,
-    "totalPnl": -38.79,
+    "unrealizedPnl": -10.19,
+    "totalPnl": -41.96,
     "closedNetAdj": -43.68,
-    "unrealizedAdj": -7.02,
-    "totalAdj": -45.92,
-    "returnAdjPct": -0.459
+    "unrealizedAdj": -10.19,
+    "totalAdj": -49.1,
+    "returnAdjPct": -0.491
    },
    {
     "name": "ZEC 신호",
@@ -521,8 +521,8 @@
    {
     "name": "ENA고래",
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "equity": 19925.06,
-    "returnPct": 99.251,
+    "equity": 20315.67,
+    "returnPct": 103.157,
     "realizedPnl": 627.25,
     "closedCount": 4,
     "wins": 2,
@@ -564,19 +564,19 @@
     ],
     "maxDrawdownPct": 130.793,
     "openCount": 4,
-    "unrealizedPnl": 9517.53,
-    "totalPnl": 10144.78,
+    "unrealizedPnl": 9911.17,
+    "totalPnl": 10538.42,
     "closedNetAdj": 409.75,
-    "unrealizedAdj": 9517.53,
-    "totalAdj": 9925.06,
-    "returnAdjPct": 99.251
+    "unrealizedAdj": 9911.17,
+    "totalAdj": 10315.67,
+    "returnAdjPct": 103.157
    },
    {
     "name": "3차 알트 펌핑 선행",
     "address": "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d",
-    "equity": 10030.71,
-    "returnPct": 0.307,
-    "realizedPnl": 26.67,
+    "equity": 10030.5,
+    "returnPct": 0.305,
+    "realizedPnl": 25.87,
     "closedCount": 5,
     "wins": 4,
     "losses": 1,
@@ -625,18 +625,18 @@
     ],
     "maxDrawdownPct": 0.37,
     "openCount": 5,
-    "unrealizedPnl": 4.96,
-    "totalPnl": 31.63,
+    "unrealizedPnl": 5.58,
+    "totalPnl": 31.45,
     "closedNetAdj": 13.28,
-    "unrealizedAdj": 4.96,
-    "totalAdj": 30.71,
-    "returnAdjPct": 0.307
+    "unrealizedAdj": 5.58,
+    "totalAdj": 30.5,
+    "returnAdjPct": 0.305
    },
    {
     "name": "3차 주식·알트 숏",
     "address": "0x3e6805e8694bb2b717a828c1bfa32df5d6580cc9",
-    "equity": 9871.38,
-    "returnPct": -1.286,
+    "equity": 9875.06,
+    "returnPct": -1.249,
     "realizedPnl": 0.0,
     "closedCount": 0,
     "wins": 0,
@@ -645,12 +645,12 @@
     "closedTrades": [],
     "maxDrawdownPct": 2.29,
     "openCount": 3,
-    "unrealizedPnl": -127.93,
-    "totalPnl": -127.93,
+    "unrealizedPnl": -124.25,
+    "totalPnl": -124.25,
     "closedNetAdj": 0,
-    "unrealizedAdj": -127.93,
-    "totalAdj": -128.62,
-    "returnAdjPct": -1.286
+    "unrealizedAdj": -124.25,
+    "totalAdj": -124.94,
+    "returnAdjPct": -1.249
    },
    {
     "name": "3차 ZEC·HYPE 롱",
@@ -715,8 +715,8 @@
    {
     "name": "3차 HIP-3·알트 숏",
     "address": "0x888e000c78b8f1aada5b3c99f880794907b76d77",
-    "equity": 10076.33,
-    "returnPct": 0.763,
+    "equity": 10021.14,
+    "returnPct": 0.211,
     "realizedPnl": 30.13,
     "closedCount": 2,
     "wins": 2,
@@ -742,18 +742,18 @@
     ],
     "maxDrawdownPct": 3.545,
     "openCount": 2,
-    "unrealizedPnl": 64.08,
-    "totalPnl": 94.21,
+    "unrealizedPnl": 8.96,
+    "totalPnl": 39.09,
     "closedNetAdj": 29.67,
-    "unrealizedAdj": 64.08,
-    "totalAdj": 76.33,
-    "returnAdjPct": 0.763
+    "unrealizedAdj": 8.96,
+    "totalAdj": 21.14,
+    "returnAdjPct": 0.211
    },
    {
     "name": "3차 BTC·나스닥 매크로",
     "address": "0xf220c9b7b4c0e5e785ebe4b40b17576ce24473e0",
-    "equity": 10672.89,
-    "returnPct": 6.729,
+    "equity": 10701.54,
+    "returnPct": 7.015,
     "realizedPnl": -0.14,
     "closedCount": 1,
     "wins": 0,
@@ -771,18 +771,18 @@
     ],
     "maxDrawdownPct": 1.481,
     "openCount": 2,
-    "unrealizedPnl": 680.97,
-    "totalPnl": 680.83,
+    "unrealizedPnl": 710.53,
+    "totalPnl": 710.39,
     "closedNetAdj": -0.23,
-    "unrealizedAdj": 680.97,
-    "totalAdj": 672.88,
-    "returnAdjPct": 6.729
+    "unrealizedAdj": 710.53,
+    "totalAdj": 701.54,
+    "returnAdjPct": 7.015
    },
    {
     "name": "3차 숏 스윙",
     "address": "0x5db22b067c3ec6a8435ec37555abeab44cd58a21",
-    "equity": -3353.72,
-    "returnPct": -133.537,
+    "equity": -3144.17,
+    "returnPct": -131.442,
     "realizedPnl": -13358.16,
     "closedCount": 1,
     "wins": 0,
@@ -800,18 +800,18 @@
     ],
     "maxDrawdownPct": 326.742,
     "openCount": 2,
-    "unrealizedPnl": 47.91,
-    "totalPnl": -13310.25,
+    "unrealizedPnl": 258.25,
+    "totalPnl": -13099.91,
     "closedNetAdj": -13385.41,
-    "unrealizedAdj": 47.91,
-    "totalAdj": -13353.72,
-    "returnAdjPct": -133.537
+    "unrealizedAdj": 258.25,
+    "totalAdj": -13144.17,
+    "returnAdjPct": -131.442
    },
    {
     "name": "3차 메이저·HIP-3",
     "address": "0xab81fef97356d57cd30f8ceb15285b988682c608",
-    "equity": 9997.39,
-    "returnPct": -0.026,
+    "equity": 9994.05,
+    "returnPct": -0.059,
     "realizedPnl": 19.09,
     "closedCount": 4,
     "wins": 4,
@@ -853,17 +853,17 @@
     ],
     "maxDrawdownPct": 0.223,
     "openCount": 7,
-    "unrealizedPnl": -20.05,
-    "totalPnl": -0.96,
+    "unrealizedPnl": -23.38,
+    "totalPnl": -4.29,
     "closedNetAdj": 15.92,
-    "unrealizedAdj": -20.05,
-    "totalAdj": -2.61,
-    "returnAdjPct": -0.026
+    "unrealizedAdj": -23.38,
+    "totalAdj": -5.95,
+    "returnAdjPct": -0.059
    },
    {
     "name": "3차 BTC 숏 스윙",
     "address": "0x300bd559cd7c8653ebd7fb3aa82e309a227b060f",
-    "equity": 9997.91,
+    "equity": 9997.85,
     "returnPct": -0.021,
     "realizedPnl": 0.0,
     "closedCount": 0,
@@ -873,11 +873,11 @@
     "closedTrades": [],
     "maxDrawdownPct": 0.054,
     "openCount": 1,
-    "unrealizedPnl": -1.75,
-    "totalPnl": -1.75,
+    "unrealizedPnl": -1.81,
+    "totalPnl": -1.81,
     "closedNetAdj": 0,
-    "unrealizedAdj": -1.75,
-    "totalAdj": -2.09,
+    "unrealizedAdj": -1.81,
+    "totalAdj": -2.15,
     "returnAdjPct": -0.021
    }
   ],
@@ -889,8 +889,8 @@
     "qty": 17.95272230840079,
     "avgEntry": 64.67016705756774,
     "hip3": false,
-    "mark": 68.5045,
-    "unrealizedPnl": 68.84,
+    "mark": 67.7785,
+    "unrealizedPnl": 55.8,
     "side": "long"
    },
    {
@@ -900,8 +900,8 @@
     "qty": 0.8600408184175092,
     "avgEntry": 146.02590781319452,
     "hip3": true,
-    "mark": 139.825,
-    "unrealizedPnl": -5.33,
+    "mark": 139.265,
+    "unrealizedPnl": -5.81,
     "side": "long"
    },
    {
@@ -911,8 +911,8 @@
     "qty": -0.4770878557286325,
     "avgEntry": 209.563079,
     "hip3": true,
-    "mark": 194.865,
-    "unrealizedPnl": 7.01,
+    "mark": 194.13,
+    "unrealizedPnl": 7.36,
     "side": "short"
    },
    {
@@ -922,8 +922,8 @@
     "qty": -8.315642073996312,
     "avgEntry": 46.37707215179368,
     "hip3": true,
-    "mark": 42.099,
-    "unrealizedPnl": 35.57,
+    "mark": 42.007,
+    "unrealizedPnl": 36.34,
     "side": "short"
    },
    {
@@ -933,8 +933,8 @@
     "qty": 4.833717983111004,
     "avgEntry": 272.4860361593083,
     "hip3": true,
-    "mark": 262.325,
-    "unrealizedPnl": -49.12,
+    "mark": 262.095,
+    "unrealizedPnl": -50.23,
     "side": "long"
    },
    {
@@ -944,8 +944,8 @@
     "qty": -1.7657891861153456,
     "avgEntry": 713.4580836530113,
     "hip3": true,
-    "mark": 657.21,
-    "unrealizedPnl": 99.32,
+    "mark": 655.165,
+    "unrealizedPnl": 102.93,
     "side": "short"
    },
    {
@@ -955,8 +955,8 @@
     "qty": -1.1668611435239207,
     "avgEntry": 85.68286,
     "hip3": true,
-    "mark": 82.078,
-    "unrealizedPnl": 4.21,
+    "mark": 81.8545,
+    "unrealizedPnl": 4.47,
     "side": "short"
    },
    {
@@ -966,8 +966,8 @@
     "qty": 0.2434951854031323,
     "avgEntry": 407.96351708543733,
     "hip3": true,
-    "mark": 402.095,
-    "unrealizedPnl": -1.43,
+    "mark": 401.895,
+    "unrealizedPnl": -1.48,
     "side": "long"
    },
    {
@@ -977,8 +977,8 @@
     "qty": -0.7013623887395146,
     "avgEntry": 139.9785558486035,
     "hip3": true,
-    "mark": 130.935,
-    "unrealizedPnl": 6.34,
+    "mark": 131.045,
+    "unrealizedPnl": 6.27,
     "side": "short"
    },
    {
@@ -988,8 +988,8 @@
     "qty": -0.8926977325477593,
     "avgEntry": 111.997596,
     "hip3": true,
-    "mark": 107.035,
-    "unrealizedPnl": 4.43,
+    "mark": 106.835,
+    "unrealizedPnl": 4.61,
     "side": "short"
    },
    {
@@ -999,8 +999,8 @@
     "qty": 0.8546643305841631,
     "avgEntry": 117.02840099999999,
     "hip3": true,
-    "mark": 112.115,
-    "unrealizedPnl": -4.2,
+    "mark": 111.805,
+    "unrealizedPnl": -4.46,
     "side": "long"
    },
    {
@@ -1010,8 +1010,8 @@
     "qty": 3.1220313227660945,
     "avgEntry": 78.20676115921336,
     "hip3": true,
-    "mark": 77.332,
-    "unrealizedPnl": -2.73,
+    "mark": 77.3905,
+    "unrealizedPnl": -2.55,
     "side": "long"
    },
    {
@@ -1021,8 +1021,8 @@
     "qty": -31603.897814063737,
     "avgEntry": 0.0037017595,
     "hip3": false,
-    "mark": 0.003503,
-    "unrealizedPnl": 6.28,
+    "mark": 0.003519,
+    "unrealizedPnl": 5.78,
     "side": "short"
    },
    {
@@ -1032,8 +1032,8 @@
     "qty": 0.8272427585237025,
     "avgEntry": 80.6051178,
     "hip3": true,
-    "mark": 87.717,
-    "unrealizedPnl": 5.88,
+    "mark": 88.049,
+    "unrealizedPnl": 6.16,
     "side": "long"
    },
    {
@@ -1043,8 +1043,8 @@
     "qty": -960.3607666290868,
     "avgEntry": 233.11452244599928,
     "hip3": true,
-    "mark": 248.965,
-    "unrealizedPnl": -15222.18,
+    "mark": 248.75,
+    "unrealizedPnl": -15015.7,
     "side": "short"
    },
    {
@@ -1054,8 +1054,8 @@
     "qty": 0.002113249014697647,
     "avgEntry": 47329.9641,
     "hip3": false,
-    "mark": 46984.5,
-    "unrealizedPnl": -0.73,
+    "mark": 46964.0,
+    "unrealizedPnl": -0.77,
     "side": "long"
    },
    {
@@ -1065,8 +1065,8 @@
     "qty": 7.90712992444921,
     "avgEntry": 36.5812061179346,
     "hip3": false,
-    "mark": 35.7855,
-    "unrealizedPnl": -6.29,
+    "mark": 35.39,
+    "unrealizedPnl": -9.42,
     "side": "long"
    },
    {
@@ -1076,8 +1076,8 @@
     "qty": 0.0018123443049561435,
     "avgEntry": 51426.783299999996,
     "hip3": false,
-    "mark": 46984.5,
-    "unrealizedPnl": -8.05,
+    "mark": 46964.0,
+    "unrealizedPnl": -8.09,
     "side": "long"
    },
    {
@@ -1087,8 +1087,8 @@
     "qty": -154.8149240820163,
     "avgEntry": 1581.3782278685617,
     "hip3": false,
-    "mark": 1526.85,
-    "unrealizedPnl": 8441.78,
+    "mark": 1525.25,
+    "unrealizedPnl": 8689.49,
     "side": "short"
    },
    {
@@ -1098,8 +1098,8 @@
     "qty": 200744.9351230425,
     "avgEntry": 0.0034506611659420308,
     "hip3": false,
-    "mark": 0.003503,
-    "unrealizedPnl": 10.51,
+    "mark": 0.003519,
+    "unrealizedPnl": 13.72,
     "side": "long"
    },
    {
@@ -1109,8 +1109,8 @@
     "qty": -9.927974530376984,
     "avgEntry": 1014.3326903805001,
     "hip3": false,
-    "mark": 906.225,
-    "unrealizedPnl": 1073.29,
+    "mark": 891.845,
+    "unrealizedPnl": 1216.05,
     "side": "short"
    },
    {
@@ -1120,19 +1120,19 @@
     "qty": -48.5177817670176,
     "avgEntry": 2.0606877800000003,
     "hip3": false,
-    "mark": 2.0641,
-    "unrealizedPnl": -0.17,
+    "mark": 2.0564,
+    "unrealizedPnl": 0.21,
     "side": "short"
    },
    {
     "walletName": "3차 알트 펌핑 선행",
     "address": "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d",
     "coin": "xyz:BABA",
-    "qty": 0.6730741632356552,
+    "qty": 0.06251359649827659,
     "avgEntry": 82.10707500248016,
     "hip3": true,
-    "mark": 80.759,
-    "unrealizedPnl": -0.91,
+    "mark": 80.887,
+    "unrealizedPnl": -0.08,
     "side": "long"
    },
    {
@@ -1142,7 +1142,7 @@
     "qty": -0.002320606949487658,
     "avgEntry": 53.438810100000005,
     "hip3": true,
-    "mark": 50.8375,
+    "mark": 49.554,
     "unrealizedPnl": 0.01,
     "side": "short"
    },
@@ -1153,8 +1153,8 @@
     "qty": 0.9552010698251984,
     "avgEntry": 104.710938,
     "hip3": true,
-    "mark": 113.995,
-    "unrealizedPnl": 8.87,
+    "mark": 113.375,
+    "unrealizedPnl": 8.28,
     "side": "long"
    },
    {
@@ -1175,8 +1175,8 @@
     "qty": -0.6621877795049091,
     "avgEntry": 231.40686001987004,
     "hip3": true,
-    "mark": 249.555,
-    "unrealizedPnl": -12.02,
+    "mark": 249.26,
+    "unrealizedPnl": -11.82,
     "side": "short"
    },
    {
@@ -1186,8 +1186,8 @@
     "qty": -6.208251545439458,
     "avgEntry": 227.88793254615,
     "hip3": true,
-    "mark": 248.965,
-    "unrealizedPnl": -130.85,
+    "mark": 248.75,
+    "unrealizedPnl": -129.52,
     "side": "short"
    },
    {
@@ -1197,8 +1197,8 @@
     "qty": -1.672828250723498,
     "avgEntry": 59.767044200000015,
     "hip3": true,
-    "mark": 50.8375,
-    "unrealizedPnl": 14.94,
+    "mark": 49.554,
+    "unrealizedPnl": 17.08,
     "side": "short"
    },
    {
@@ -1208,8 +1208,8 @@
     "qty": -159.54117184254287,
     "avgEntry": 4.9899102488139,
     "hip3": false,
-    "mark": 4.6438,
-    "unrealizedPnl": 55.22,
+    "mark": 4.98265,
+    "unrealizedPnl": 1.16,
     "side": "short"
    },
    {
@@ -1219,8 +1219,8 @@
     "qty": -2103.6606867933933,
     "avgEntry": 0.08064028925989121,
     "hip3": false,
-    "mark": 0.07643,
-    "unrealizedPnl": 8.86,
+    "mark": 0.07693,
+    "unrealizedPnl": 7.81,
     "side": "short"
    },
    {
@@ -1230,8 +1230,8 @@
     "qty": 0.0030651340996168583,
     "avgEntry": 48937.6189,
     "hip3": false,
-    "mark": 46984.5,
-    "unrealizedPnl": -5.99,
+    "mark": 46964.0,
+    "unrealizedPnl": -6.05,
     "side": "long"
    },
    {
@@ -1241,8 +1241,8 @@
     "qty": -52.884144549995106,
     "avgEntry": 152.81492472839508,
     "hip3": true,
-    "mark": 139.825,
-    "unrealizedPnl": 686.96,
+    "mark": 139.265,
+    "unrealizedPnl": 716.58,
     "side": "short"
    },
    {
@@ -1252,8 +1252,8 @@
     "qty": -11.605800257309719,
     "avgEntry": 13.299439954456927,
     "hip3": true,
-    "mark": 13.2395,
-    "unrealizedPnl": 0.7,
+    "mark": 12.969,
+    "unrealizedPnl": 3.84,
     "side": "short"
    },
    {
@@ -1263,8 +1263,8 @@
     "qty": -5312.932902354988,
     "avgEntry": 14.086886638726389,
     "hip3": true,
-    "mark": 14.078,
-    "unrealizedPnl": 47.21,
+    "mark": 14.039,
+    "unrealizedPnl": 254.42,
     "side": "short"
    },
    {
@@ -1274,8 +1274,8 @@
     "qty": -0.05035314718711198,
     "avgEntry": 1569.23609,
     "hip3": false,
-    "mark": 1526.85,
-    "unrealizedPnl": 2.13,
+    "mark": 1525.25,
+    "unrealizedPnl": 2.21,
     "side": "short"
    },
    {
@@ -1285,8 +1285,8 @@
     "qty": 4.044652968775279,
     "avgEntry": 36.84586769999999,
     "hip3": false,
-    "mark": 35.7855,
-    "unrealizedPnl": -4.29,
+    "mark": 35.39,
+    "unrealizedPnl": -5.89,
     "side": "long"
    },
    {
@@ -1296,8 +1296,8 @@
     "qty": 451.7119884361731,
     "avgEntry": 0.22142427599999998,
     "hip3": false,
-    "mark": 0.21304,
-    "unrealizedPnl": -3.79,
+    "mark": 0.21343,
+    "unrealizedPnl": -3.61,
     "side": "long"
    },
    {
@@ -1307,8 +1307,8 @@
     "qty": 4.348459240834636,
     "avgEntry": 94.18215443340219,
     "hip3": true,
-    "mark": 96.8155,
-    "unrealizedPnl": 11.45,
+    "mark": 97.1605,
+    "unrealizedPnl": 12.95,
     "side": "long"
    },
    {
@@ -1318,8 +1318,8 @@
     "qty": -9.694994786235663,
     "avgEntry": 85.58997539185287,
     "hip3": true,
-    "mark": 87.717,
-    "unrealizedPnl": -20.62,
+    "mark": 88.049,
+    "unrealizedPnl": -23.84,
     "side": "short"
    },
    {
@@ -1329,8 +1329,8 @@
     "qty": 0.013834224487960768,
     "avgEntry": 7229.895689999999,
     "hip3": true,
-    "mark": 7164.05,
-    "unrealizedPnl": -0.91,
+    "mark": 7154.25,
+    "unrealizedPnl": -1.05,
     "side": "long"
    },
    {
@@ -1340,8 +1340,8 @@
     "qty": 0.007202664986044837,
     "avgEntry": 27318.462600000003,
     "hip3": true,
-    "mark": 26759.5,
-    "unrealizedPnl": -4.03,
+    "mark": 26741.5,
+    "unrealizedPnl": -4.16,
     "side": "long"
    },
    {
@@ -1351,8 +1351,8 @@
     "qty": 0.046233452736717175,
     "avgEntry": 3596.3861462049244,
     "hip3": true,
-    "mark": 3558.45,
-    "unrealizedPnl": -1.75,
+    "mark": 3557.15,
+    "unrealizedPnl": -1.81,
     "side": "long"
    }
   ],
@@ -1366,17 +1366,17 @@
   },
   "shortShadow": {
    "startedAt": "2026-12-26 01:32:58 KST",
-   "updatedAt": "2027-01-02 16:09:53 KST",
+   "updatedAt": "2027-01-02 17:10:12 KST",
    "total": {
-    "equity": 3999.88,
+    "equity": 3999.84,
     "initialEquity": 4000.0,
     "unitNotional": 100.0,
-    "returnPct": -0.003,
+    "returnPct": -0.004,
     "realizedPnl": -53.41,
     "fees": 4.56,
-    "funding": -1.39,
-    "unrealizedPnl": 59.24,
-    "totalPnl": 5.83,
+    "funding": -1.51,
+    "unrealizedPnl": 59.32,
+    "totalPnl": 5.91,
     "winRate": 39.5,
     "closedCount": 38,
     "wins": 15,
@@ -1403,9 +1403,9 @@
      "side": "short",
      "qty": -0.47708785572863244,
      "avgEntry": 209.563079,
-     "mark": 194.865,
+     "mark": 194.13,
      "hip3": true,
-     "unrealizedPnl": 7.01,
+     "unrealizedPnl": 7.36,
      "notionalAtEntry": 100.0
     },
     {
@@ -1415,9 +1415,9 @@
      "side": "short",
      "qty": -2.1682567215958373,
      "avgEntry": 46.110776,
-     "mark": 42.099,
+     "mark": 42.007,
      "hip3": true,
-     "unrealizedPnl": 8.7,
+     "unrealizedPnl": 8.9,
      "notionalAtEntry": 100.0
     },
     {
@@ -1427,9 +1427,9 @@
      "side": "short",
      "qty": -0.1342552191716453,
      "avgEntry": 744.7010300000001,
-     "mark": 657.21,
+     "mark": 655.165,
      "hip3": true,
-     "unrealizedPnl": 11.75,
+     "unrealizedPnl": 12.02,
      "notionalAtEntry": 100.0
     },
     {
@@ -1439,9 +1439,9 @@
      "side": "short",
      "qty": -1.1668611435239207,
      "avgEntry": 85.68286,
-     "mark": 82.078,
+     "mark": 81.8545,
      "hip3": true,
-     "unrealizedPnl": 4.21,
+     "unrealizedPnl": 4.47,
      "notionalAtEntry": 100.0
     },
     {
@@ -1451,9 +1451,9 @@
      "side": "short",
      "qty": -0.7013623887395147,
      "avgEntry": 138.51755787691545,
-     "mark": 130.935,
+     "mark": 131.045,
      "hip3": true,
-     "unrealizedPnl": 5.32,
+     "unrealizedPnl": 5.24,
      "notionalAtEntry": 97.3
     },
     {
@@ -1463,9 +1463,9 @@
      "side": "short",
      "qty": -0.8926977325477594,
      "avgEntry": 111.99759599999999,
-     "mark": 107.035,
+     "mark": 106.835,
      "hip3": true,
-     "unrealizedPnl": 4.43,
+     "unrealizedPnl": 4.61,
      "notionalAtEntry": 100.0
     },
     {
@@ -1475,9 +1475,9 @@
      "side": "short",
      "qty": -26336.581511719778,
      "avgEntry": 0.00374165152,
-     "mark": 0.003503,
+     "mark": 0.003519,
      "hip3": false,
-     "unrealizedPnl": 6.29,
+     "unrealizedPnl": 5.86,
      "notionalAtEntry": 100.0
     },
     {
@@ -1487,9 +1487,9 @@
      "side": "short",
      "qty": -0.4509582863585118,
      "avgEntry": 221.70565,
-     "mark": 248.965,
+     "mark": 248.75,
      "hip3": true,
-     "unrealizedPnl": -12.29,
+     "unrealizedPnl": -12.2,
      "notionalAtEntry": 100.0
     },
     {
@@ -1499,9 +1499,9 @@
      "side": "short",
      "qty": -0.0643148856802907,
      "avgEntry": 1554.53903,
-     "mark": 1526.85,
+     "mark": 1525.25,
      "hip3": false,
-     "unrealizedPnl": 1.78,
+     "unrealizedPnl": 1.88,
      "notionalAtEntry": 100.0
     },
     {
@@ -1511,9 +1511,9 @@
      "side": "short",
      "qty": -0.09888262632255514,
      "avgEntry": 1011.0977399999999,
-     "mark": 906.225,
+     "mark": 891.845,
      "hip3": false,
-     "unrealizedPnl": 10.37,
+     "unrealizedPnl": 11.79,
      "notionalAtEntry": 100.0
     },
     {
@@ -1523,9 +1523,9 @@
      "side": "short",
      "qty": -48.51778176701761,
      "avgEntry": 2.0606877800000003,
-     "mark": 2.0641,
+     "mark": 2.0564,
      "hip3": false,
-     "unrealizedPnl": -0.17,
+     "unrealizedPnl": 0.21,
      "notionalAtEntry": 100.0
     },
     {
@@ -1535,7 +1535,7 @@
      "side": "short",
      "qty": -0.002320606949487658,
      "avgEntry": 53.438810100000005,
-     "mark": 50.8375,
+     "mark": 49.554,
      "hip3": true,
      "unrealizedPnl": 0.01,
      "notionalAtEntry": 0.12
@@ -1559,9 +1559,9 @@
      "side": "short",
      "qty": -0.4330972953073908,
      "avgEntry": 230.84882100000002,
-     "mark": 249.555,
+     "mark": 249.26,
      "hip3": true,
-     "unrealizedPnl": -8.1,
+     "unrealizedPnl": -7.97,
      "notionalAtEntry": 100.0
     },
     {
@@ -1571,9 +1571,9 @@
      "side": "short",
      "qty": -0.4510294747761766,
      "avgEntry": 221.670657,
-     "mark": 248.965,
+     "mark": 248.75,
      "hip3": true,
-     "unrealizedPnl": -12.31,
+     "unrealizedPnl": -12.21,
      "notionalAtEntry": 100.0
     },
     {
@@ -1583,9 +1583,9 @@
      "side": "short",
      "qty": -1.6728282507234982,
      "avgEntry": 59.7670442,
-     "mark": 50.8375,
+     "mark": 49.554,
      "hip3": true,
-     "unrealizedPnl": 14.94,
+     "unrealizedPnl": 17.08,
      "notionalAtEntry": 100.0
     },
     {
@@ -1595,9 +1595,9 @@
      "side": "short",
      "qty": -20.020821654520702,
      "avgEntry": 4.99380104,
-     "mark": 4.6438,
+     "mark": 4.98265,
      "hip3": false,
-     "unrealizedPnl": 7.01,
+     "unrealizedPnl": 0.22,
      "notionalAtEntry": 100.0
     },
     {
@@ -1607,9 +1607,9 @@
      "side": "short",
      "qty": -1240.079365079365,
      "avgEntry": 0.080623872,
-     "mark": 0.07643,
+     "mark": 0.07693,
      "hip3": false,
-     "unrealizedPnl": 5.2,
+     "unrealizedPnl": 4.58,
      "notionalAtEntry": 100.0
     },
     {
@@ -1619,9 +1619,9 @@
      "side": "short",
      "qty": -0.6528906734567297,
      "avgEntry": 153.134367,
-     "mark": 139.825,
+     "mark": 139.265,
      "hip3": true,
-     "unrealizedPnl": 8.69,
+     "unrealizedPnl": 9.06,
      "notionalAtEntry": 100.0
     },
     {
@@ -1631,9 +1631,9 @@
      "side": "short",
      "qty": -7.467702188036741,
      "avgEntry": 13.388321800000002,
-     "mark": 13.2395,
+     "mark": 12.969,
      "hip3": true,
-     "unrealizedPnl": 1.11,
+     "unrealizedPnl": 3.13,
      "notionalAtEntry": 100.0
     },
     {
@@ -1643,9 +1643,9 @@
      "side": "short",
      "qty": -7.104038645970235,
      "avgEntry": 14.0736847,
-     "mark": 14.078,
+     "mark": 14.039,
      "hip3": true,
-     "unrealizedPnl": -0.03,
+     "unrealizedPnl": 0.25,
      "notionalAtEntry": 100.0
     },
     {
@@ -1655,9 +1655,9 @@
      "side": "short",
      "qty": -0.05035314718711197,
      "avgEntry": 1570.13591,
-     "mark": 1526.85,
+     "mark": 1525.25,
      "hip3": false,
-     "unrealizedPnl": 2.18,
+     "unrealizedPnl": 2.26,
      "notionalAtEntry": 79.08
     },
     {
@@ -1667,9 +1667,9 @@
      "side": "short",
      "qty": -1.1849464404208931,
      "avgEntry": 84.3751216,
-     "mark": 87.717,
+     "mark": 88.049,
      "hip3": true,
-     "unrealizedPnl": -3.96,
+     "unrealizedPnl": -4.35,
      "notionalAtEntry": 100.0
     }
    ]
